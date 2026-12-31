@@ -91,7 +91,7 @@ export function TechStackSection() {
                 {tech.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 text-xs text-text-muted font-mono bg-surface-elevated rounded border border-border-subtle"
+                    className="px-2 py-0.5 text-xs text-text-secondary font-mono bg-surface-elevated rounded border border-border-subtle"
                   >
                     {tag}
                   </span>

@@ -77,7 +77,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = fa
           {frontmatter.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 text-xs text-text-muted bg-surface-elevated rounded border border-border-subtle font-mono"
+              className="px-2 py-0.5 text-xs text-text-secondary bg-surface-elevated rounded border border-border-subtle font-mono"
             >
               {tag}
             </span>

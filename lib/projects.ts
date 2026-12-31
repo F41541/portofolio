@@ -17,6 +17,7 @@ export interface ProjectFrontmatter {
   githubUrl?: string;
   liveDemoUrl?: string;
   image?: string;
+  gallery?: string[];
 }
 
 export interface Project {
@@ -79,6 +80,7 @@ export function getProjectBySlug(slug: string): Project | null {
       githubUrl: data.githubUrl || undefined,
       liveDemoUrl: data.liveDemoUrl || undefined,
       image: data.image || undefined,
+      gallery: Array.isArray(data.gallery) ? data.gallery : undefined,
     };
 
     return {

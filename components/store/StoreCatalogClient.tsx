@@ -73,7 +73,7 @@ export const StoreCatalogClient: React.FC<StoreCatalogClientProps> = ({
                 </div>
 
                 {service.stack && (
-                  <p className="text-xs text-text-muted font-mono leading-relaxed">
+                  <p className="text-xs text-text-secondary font-mono leading-relaxed">
                     {service.stack}
                   </p>
                 )}

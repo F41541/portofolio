@@ -18,7 +18,7 @@ Arsitektur dan standarisasi rekayasa perangkat lunak Laxstudio Dev didefinisikan
 
 - **Katalog Layanan & Harga (`/store`)**: Paket layanan Laxstudio Dev dengan harga awal. Tombol pemesanan membuka WhatsApp dengan pesan berisi nama paket & harga.
 - **Studi Kasus Proyek (`/projects`)**: Empat proyek nyata (ERP SaaS UMKM, Keuangan TK Pertiwi Panongan, Bimbel AHE Unit Panongan, Landing Page Pesegi.id) berbasis file Markdown/MDX di `content/projects`, lengkap dengan screenshot aplikasi dan filter pencarian interaktif.
-- **Halaman CTA WhatsApp**: Seluruh jalur konsultasi, pemesanan, dan cek status pesanan (`/invoices`) diarahkan ke WhatsApp resmi `+62 878-9438-0774`.
+- **Halaman CTA WhatsApp**: Seluruh jalur konsultasi dan pemesanan diarahkan ke WhatsApp resmi `+62 878-9438-0774`.
 - **SEO & Observability**: `sitemap.xml`, `robots.txt`, structured data JSON-LD, OpenGraph image (`/og-image.png`), dan halaman `404` statis.
 
 ---
@@ -60,7 +60,7 @@ npm run preview
 ```text
 src/
 ├── layouts/BaseLayout.astro   # Layout global: head SEO, Navbar, Footer, theme script
-├── pages/                     # Route statis (index, about, contact, store, projects, jasa, invoices)
+├── pages/                     # Route statis (index, about, contact, store, projects, jasa)
 │   ├── projects/[slug].astro  # Halaman studi kasus (getStaticPaths dari content/projects)
 │   ├── robots.txt.ts          # Endpoint statis robots.txt
 │   └── sitemap.xml.ts         # Endpoint statis sitemap.xml

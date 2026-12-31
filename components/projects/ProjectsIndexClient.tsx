@@ -23,11 +23,7 @@ export const ProjectsIndexClient: React.FC<ProjectsIndexClientProps> = ({
     projects.forEach((p) => {
       if (p.frontmatter.category) cats.add(p.frontmatter.category);
     });
-    const list = ["Semua", ...Array.from(cats)];
-    if (projects.some((p) => Boolean(p.frontmatter.githubUrl)) && !list.includes("Open Source")) {
-      list.push("Open Source");
-    }
-    return list;
+    return ["Semua", ...Array.from(cats)];
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
