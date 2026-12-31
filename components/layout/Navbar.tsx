@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ pathname = "/" }) => {
             <div className="hidden sm:block">
               <Button href="/contact" variant="primary" size="sm" className="gap-1.5">
                 <Send className="w-3.5 h-3.5" />
-                <span>Kontak Saya</span>
+                <span>Konsultasi</span>
               </Button>
             </div>
 

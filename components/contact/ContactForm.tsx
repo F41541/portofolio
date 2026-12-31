@@ -17,12 +17,13 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { FormField } from "@/components/ui/FormField";
+import { SERVICES } from "@/data/store-services";
 
 export type ProjectScope =
-  | "modern-landing-page"
-  | "erp-system-umkm"
-  | "ecommerce-cms-store"
-  | "custom-web-application";
+  | "website-astro-seo"
+  | "ecommerce-duitku-store"
+  | "webapp-nextjs-saas"
+  | "business-system-laravel";
 
 interface FormData {
   name: string;
@@ -37,38 +38,26 @@ interface FormErrors {
   message?: string;
 }
 
-const SCOPE_OPTIONS: { id: ProjectScope; label: string; desc: string; price: string }[] = [
-  {
-    id: "modern-landing-page",
-    label: "Landing page & profil bisnis",
-    desc: "Astro atau Next.js, Tailwind CSS, SEO dan responsif",
-    price: "Mulai Rp 1.250.000",
-  },
-  {
-    id: "erp-system-umkm",
-    label: "Sistem ERP & manajemen UMKM",
-    desc: "Laravel dan Vue 3 / Inertia.js, stok gudang, POS kasir, laporan keuangan",
-    price: "Mulai Rp 3.850.000",
-  },
-  {
-    id: "ecommerce-cms-store",
-    label: "Toko online & CMS",
-    desc: "Katalog produk, keranjang belanja, dashboard admin, gateway Duitku",
-    price: "Mulai Rp 2.750.000",
-  },
-  {
-    id: "custom-web-application",
-    label: "Aplikasi web kustom & SaaS",
-    desc: "Aplikasi sesuai alur bisnis, modular, dengan tipe data yang aman",
-    price: "Mulai Rp 5.000.000",
-  },
-];
+const SCOPE_DESCRIPTIONS: Record<ProjectScope, string> = {
+  "website-astro-seo": "Astro atau Next.js, Tailwind CSS, SEO lokal, dan responsif",
+  "ecommerce-duitku-store": "Katalog produk, keranjang, dashboard admin, gateway Duitku",
+  "webapp-nextjs-saas": "Next.js 16, React 19, Prisma, autentikasi, dashboard",
+  "business-system-laravel": "Laravel, Vue 3, Inertia.js, stok gudang, POS, laporan",
+};
+
+const SCOPE_OPTIONS: { id: ProjectScope; label: string; desc: string; price: string }[] =
+  SERVICES.map((service) => ({
+    id: service.id as ProjectScope,
+    label: service.title,
+    desc: SCOPE_DESCRIPTIONS[service.id as ProjectScope] ?? service.description,
+    price: `Mulai Rp ${service.price.toLocaleString("id-ID")}`,
+  }));
 
 export const ContactForm: React.FC = () => {
   const [formData, setFormData] = React.useState<FormData>({
     name: "",
     email: "",
-    scope: "erp-system-umkm",
+    scope: "website-astro-seo",
     message: "",
   });
 
@@ -88,7 +77,7 @@ export const ContactForm: React.FC = () => {
       `Halo Laxstudio Dev,\n\n` +
       `Saya ingin mendiskusikan kebutuhan proyek:\n\n` +
       `- Nama: ${data.name}\n` +
-      `- Email: ${data.email}\n` +
+      `- Email: ${data.email || "-"}\n` +
       `- Kebutuhan: ${scopeLabel}\n\n` +
       `Rincian kebutuhan:\n${data.message}`
     );
@@ -125,7 +114,7 @@ export const ContactForm: React.FC = () => {
         if (value.trim().length < 2) return "Nama minimal 2 karakter";
         return undefined;
       case "email":
-        if (!value.trim()) return "Alamat email wajib diisi";
+        if (!value.trim()) return undefined;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
           return "Format email tidak valid (contoh: nama@domain.com)";
         return undefined;
@@ -209,7 +198,7 @@ export const ContactForm: React.FC = () => {
     setFormData({
       name: "",
       email: "",
-      scope: "erp-system-umkm",
+      scope: "website-astro-seo",
       message: "",
     });
     setErrors({});
@@ -260,7 +249,9 @@ export const ContactForm: React.FC = () => {
           <div className="p-4 rounded-xl bg-surface-ground border border-border-subtle text-left max-w-md mx-auto space-y-2.5 text-xs text-text-muted">
             <div className="flex justify-between gap-4">
               <span>Pengirim</span>
-              <span className="text-text-primary font-medium text-right">{formData.name} &lt;{formData.email}&gt;</span>
+              <span className="text-text-primary font-medium text-right">
+                {formData.email ? `${formData.name} <${formData.email}>` : formData.name}
+              </span>
             </div>
             <div className="flex justify-between gap-4">
               <span>Kebutuhan</span>
@@ -328,9 +319,8 @@ export const ContactForm: React.FC = () => {
 
           <FormField
             id="contact-email"
-            label="Alamat email"
+            label="Alamat email (opsional)"
             icon={<Mail className="w-3.5 h-3.5 text-text-muted" />}
-            required
             error={touched.email ? errors.email : undefined}
           >
             <Input

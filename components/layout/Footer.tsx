@@ -1,33 +1,12 @@
 import * as React from "react";
 import { Link } from "@/components/ui/Link";
-import {
-  Mail,
-  ArrowUpRight,
-  MessageSquare,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { Mail, MessageSquare, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LiveClock } from "./LiveClock";
-import {
-  NAV_ROUTES,
-  PROJECTS_DATA,
-  SOCIAL_LINKS,
-} from "@/lib/navigation";
+import { NAV_ROUTES, PROJECTS_DATA } from "@/lib/navigation";
 
 export const Footer: React.FC = () => {
-  const getSocialIcon = (name: string) => {
-    switch (name) {
-      case "Email":
-        return <Mail className="w-4 h-4" />;
-      case "WhatsApp":
-        return <MessageSquare className="w-4 h-4" />;
-      default:
-        return <ArrowUpRight className="w-4 h-4" />;
-    }
-  };
-
   return (
     <footer className="border-t border-border-subtle bg-surface-ground relative">
       <Container className="py-12 sm:py-16">
@@ -79,65 +58,37 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-medium text-text-muted">Media sosial dan kontak</h3>
-            <div className="space-y-1">
-              {SOCIAL_LINKS.map((item) => (
+            <h3 className="text-xs font-medium text-text-muted">Kontak</h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex items-start gap-2.5">
+                <Mail className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
+                <div>
+                  <a
+                    href="mailto:laxstudiodev@gmail.com"
+                    className="text-text-secondary hover:text-text-primary transition-colors duration-150 break-all"
+                  >
+                    laxstudiodev@gmail.com
+                  </a>
+                  <p className="text-xs text-text-muted mt-0.5">Balasan kurang dari 24 jam</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MessageSquare className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
                 <a
-                  key={item.name}
-                  href={item.href}
+                  href="https://wa.me/6287894380774"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-2 border-b border-border-subtle/60 text-sm text-text-secondary hover:text-text-primary transition-colors duration-150 group"
+                  className="text-text-secondary hover:text-text-primary transition-colors duration-150 font-mono"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-text-muted">
-                      {getSocialIcon(item.name)}
-                    </span>
-                    <span>{item.name}</span>
-                  </div>
-                  <span className="font-mono text-xs text-text-muted">
-                    {item.handle}
-                  </span>
+                  +62 878-9438-0774
                 </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 pt-6 border-t border-border-subtle grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div className="flex items-start gap-2.5">
-            <Mail className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
-            <div>
-              <span className="text-text-muted block text-xs">Email</span>
-              <a
-                href="mailto:laxstudiodev@gmail.com"
-                className="text-text-secondary hover:text-text-primary transition-colors duration-150"
-              >
-                laxstudiodev@gmail.com
-              </a>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <Phone className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
-            <div>
-              <span className="text-text-muted block text-xs">Telepon / WhatsApp</span>
-              <a
-                href="https://wa.me/6287894380774"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-secondary hover:text-text-primary transition-colors duration-150"
-              >
-                +62 878-9438-0774
-              </a>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <MapPin className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
-            <div>
-              <span className="text-text-muted block text-xs">Alamat usaha</span>
-              <span className="text-text-secondary">
-                Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat 45189
-              </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
+                <span className="text-text-secondary leading-relaxed">
+                  Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat 45189
+                </span>
+              </div>
             </div>
           </div>
         </div>

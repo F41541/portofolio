@@ -20,7 +20,7 @@ export const ContactCta: React.FC = () => {
                 Punya proyek yang ingin dikerjakan?
               </h2>
               <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-                Ceritakan kebutuhan website, aplikasi, atau sistem bisnis Anda. Saya bantu petakan lingkup, estimasi waktu, dan biayanya.
+                Ceritakan kebutuhan website, aplikasi, atau sistem bisnis Anda. Kami bantu petakan lingkup, estimasi waktu, dan biayanya.
               </p>
             </div>
 

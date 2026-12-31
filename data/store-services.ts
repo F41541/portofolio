@@ -87,24 +87,3 @@ export const SERVICES: StoreServiceItem[] = [
     isPopular: true,
   },
 ];
-
-export function getServiceById(id: string): StoreServiceItem | undefined {
-  const directMatch = SERVICES.find((service) => service.id === id);
-  if (directMatch) return directMatch;
-
-  // Backward-compatibility aliases for legacy order IDs & test fixtures
-  const legacyAliases: Record<string, string> = {
-    "modern-landing-page": "website-astro-seo",
-    "erp-system-umkm": "business-system-laravel",
-    "custom-web-application": "webapp-nextjs-saas",
-    "ecommerce-cms-store": "ecommerce-duitku-store",
-    "managed-care-retainer": "business-system-laravel",
-  };
-
-  const aliasId = legacyAliases[id];
-  if (aliasId) {
-    return SERVICES.find((service) => service.id === aliasId);
-  }
-
-  return undefined;
-}

@@ -302,7 +302,7 @@ export default function JasaWebsiteCirebonPage() {
                 Ingin berdiskusi tatap muka?
               </h3>
               <p className="text-sm text-text-secondary">
-                Untuk wilayah Cirebon dan Sedong, saya bisa mendatangi lokasi bisnis atau bertemu di tempat yang disepakati.
+                Untuk wilayah Cirebon dan Sedong, kami bisa mendatangi lokasi bisnis atau bertemu di tempat yang disepakati.
               </p>
             </div>
             <Button href={WHATSAPP_URL} variant="secondary" size="sm" className="gap-1.5 shrink-0">

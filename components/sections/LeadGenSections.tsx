@@ -34,7 +34,7 @@ const steps = [
   {
     number: "01",
     title: "Konsultasi via WhatsApp",
-    desc: "Ceritakan kebutuhan, masalah yang mau diselesaikan, dan target waktu. Saya bantu petakan lingkupnya.",
+    desc: "Ceritakan kebutuhan, masalah yang mau diselesaikan, dan target waktu. Kami bantu petakan lingkupnya.",
   },
   {
     number: "02",

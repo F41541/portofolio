@@ -155,7 +155,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
         <div className="pt-2">
           <Button href="/contact" onClick={onClose} variant="primary" size="md" className="w-full gap-2">
             <Send className="w-4 h-4" />
-            Kontak Saya
+            Konsultasi
           </Button>
         </div>
 
