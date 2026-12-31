@@ -49,7 +49,11 @@ const whatsappUrl =
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mt-14 items-start">
-          <div class="lg:col-span-4 space-y-8">
+          <div class="lg:col-span-8 lg:order-1 order-2">
+            <ContactForm client:load />
+          </div>
+
+          <div class="lg:col-span-4 lg:order-2 order-1 space-y-8">
             <div class="rounded-2xl border border-border-subtle bg-surface-card p-6 sm:p-7 space-y-6">
               <div class="flex items-start gap-3">
                 <div class="w-9 h-9 rounded-lg bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-muted shrink-0">
@@ -135,10 +139,6 @@ const whatsappUrl =
                 Melayani klien di Cirebon, Indramayu, Majalengka, Kuningan, dan seluruh Indonesia secara online.
               </p>
             </div>
-          </div>
-
-          <div class="lg:col-span-8">
-            <ContactForm client:load />
           </div>
         </div>
       </Container>
