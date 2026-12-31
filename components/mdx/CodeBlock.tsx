@@ -59,11 +59,11 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   };
 
   return (
-    <div className="group relative my-6 rounded-xl border border-border-subtle bg-surface-ground/90 backdrop-blur-sm overflow-hidden shadow-2xl">
+    <div className="group relative my-6 rounded-xl border border-border-subtle bg-surface-ground/90 overflow-hidden">
       {/* Header Bar */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-surface-card/80 border-b border-border-subtle text-xs font-mono text-text-secondary">
         <div className="flex items-center gap-2">
-          <Code2 className="w-3.5 h-3.5 text-accent-emerald" />
+          <Code2 className="w-3.5 h-3.5 text-text-muted" />
           <span className="font-semibold text-text-primary">
             {filename || language.toUpperCase()}
           </span>
@@ -73,12 +73,12 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
           onClick={handleCopy}
           type="button"
           aria-label="Copy code to clipboard"
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-elevated hover:bg-surface-elevated/80 border border-border-subtle hover:border-accent-emerald/40 text-text-secondary hover:text-text-primary transition-all duration-150 text-xs focus:outline-none focus:ring-1 focus:ring-accent-emerald"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-elevated hover:bg-surface-elevated/80 border border-border-subtle hover:border-text-muted/50 text-text-secondary hover:text-text-primary transition-colors duration-150 text-xs focus:outline-none focus:ring-1 focus:ring-accent-emerald"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-accent-emerald" />
-              <span className="text-accent-emerald font-medium">Copied!</span>
+              <Check className="w-3.5 h-3.5 text-text-muted" />
+              <span className="text-text-primary font-medium">Copied!</span>
             </>
           ) : (
             <>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/Container";
+import { ContactCta } from "@/components/sections";
+import { BreadcrumbListJsonLd, ServiceCatalogJsonLd } from "@/components/seo";
+import { StoreCatalogClient } from "@/components/store";
+import { SERVICES } from "@/data/store-services";
+import { SITE_URL } from "@/lib/utils";
+---
+
+<BaseLayout
+  title="Paket Layanan & Harga | Laxstudio Dev"
+  description="Katalog layanan Laxstudio Dev: website Astro & SEO lokal, toko online, aplikasi web Next.js, sistem bisnis dan ERP Laravel, serta paket pemeliharaan."
+  canonical="/store"
+  ogTitle="Paket Layanan & Harga | Laxstudio Dev"
+  ogDescription="Paket layanan Laxstudio Dev Stack: Website Astro, SaaS Next.js, dan Sistem Bisnis Laravel Vue. Pemesanan langsung via WhatsApp."
+>
+  <div class="relative flex-1 flex flex-col">
+    <BreadcrumbListJsonLd
+      items={[
+        { name: "Beranda", url: SITE_URL },
+        { name: "Layanan & Etalase", url: `${SITE_URL}/store` },
+      ]}
+    />
+    <ServiceCatalogJsonLd
+      services={SERVICES.map((s) => ({
+        name: s.title,
+        description: s.description,
+        price: s.price,
+        url: `${SITE_URL}/store#${s.id}`,
+        category: s.category,
+      }))}
+    />
+
+    <section class="pt-16 pb-16 md:pt-20 md:pb-20 border-b border-border-subtle">
+      <Container className="space-y-10">
+        <div class="max-w-2xl space-y-3">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text-primary leading-[1.15]">
+            Paket layanan dan harga
+          </h1>
+          <p class="text-base sm:text-lg text-text-secondary leading-relaxed">
+            Layanan pengembangan website, aplikasi web, dan sistem bisnis dengan harga awal yang jelas. Pemesanan dan konsultasi langsung melalui WhatsApp.
+          </p>
+        </div>
+
+        <StoreCatalogClient services={SERVICES} />
+      </Container>
+    </section>
+
+    <ContactCta />
+  </div>
+</BaseLayout>

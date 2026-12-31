@@ -1,26 +1,17 @@
 export interface FeaturedProject {
   id: string;
   title: string;
-  tagline: string;
   description: string;
   slug: string;
-  category: "Full-Stack" | "Frontend & SPA" | "Backend & API" | "Open Source";
-  featured: boolean;
-  status: "Production" | "Active Benchmark" | "Live Demo" | "Open Source";
+  category: string;
+  status: string;
+  highlights: string[];
   stats: {
     label: string;
     value: string;
   }[];
-  architecture: {
-    flow: string[];
-    highlights: string[];
-  };
-  metrics: {
-    latency: string;
-    throughput: string;
-    uptime?: string;
-  };
   techStack: string[];
+  image: string;
   githubUrl?: string;
   liveDemoUrl?: string;
   caseStudyUrl: string;
@@ -30,94 +21,119 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "erp-saas-umkm",
     title: "ERP SaaS Multi-Tenant UMKM",
-    tagline: "Platform manajemen operasional dan bisnis multi-tenant berbasis Laravel 12, Stancl Tenancy, Vue 3, dan Inertia.js.",
     description:
-      "Aplikasi ERP multi-tenant all-in-one yang mengelola tenant mandiri, modul pembelian & procurement, quality control (QC) gudang, pelacakan mutasi stok/kadaluarsa, manufaktur (Bill of Materials & Order Produksi), serta Point of Sale (POS) terintegrasi dengan REST API katalog publik.",
+      "Platform ERP multi-tenant untuk UMKM: master data dan konversi satuan, resep BOM dengan HPP otomatis, produksi, gudang, purchase order, dan POS kasir.",
     slug: "erp-saas-umkm",
     category: "Full-Stack",
-    featured: true,
-    status: "Production",
-    stats: [
-      { label: "Arsitektur", value: "Multi-Tenant" },
-      { label: "Modul Utama", value: "ERP + POS + BOM" },
-      { label: "Tech Stack", value: "Laravel 12 + Vue 3" },
+    status: "Produksi",
+    highlights: [
+      "Isolasi data tiap tenant lewat subdomain dengan stancl/tenancy",
+      "Resep BOM menghitung HPP otomatis dan memotong bahan saat produksi",
+      "POS dengan phantom BOM untuk produk loose tea dan katalog API publik",
     ],
-    architecture: {
-      flow: ["Domain Tenant / Central", "Stancl Tenancy Middleware", "Laravel 12 Service Layer", "Inertia Vue 3 SPA", "MySQL Database"],
-      highlights: [
-        "Isolasi data tenant berbasis subdomain mandiri dengan central domain super-admin",
-        "Modul manajemen master data lengkap (produk, varian multi-foto, kategori, unit, supplier, pricing)",
-        "Alur procurement gudang terintegrasi (Purchase Order, Goods Receipt, QC, dan Reorder)",
-      ],
-    },
-    metrics: {
-      latency: "Fast SSR/SPA",
-      throughput: "Multi-Tenant",
-    },
-    techStack: ["Laravel 12", "Vue 3", "Inertia.js", "Stancl Tenancy", "Tailwind CSS", "Radix Vue", "MySQL"],
+    stats: [
+      { label: "Arsitektur", value: "Multi-tenant" },
+      { label: "Cakupan", value: "ERP, gudang, POS" },
+      { label: "Backend", value: "Laravel 12" },
+    ],
+    techStack: [
+      "Laravel 12",
+      "Livewire",
+      "Alpine.js",
+      "Vue 3",
+      "Inertia.js",
+      "Tailwind CSS",
+      "Stancl Tenancy",
+      "MySQL",
+    ],
+    image: "/projects/erp-saas-umkm.webp",
     githubUrl: "https://github.com/F41541/erp-saas-umkm",
     caseStudyUrl: "/projects/erp-saas-umkm",
   },
   {
-    id: "ibu-egar_keuangan",
-    title: "Sistem Informasi Keuangan & Tabungan Siswa",
-    tagline: "Platform pencatatan kas, billing SPP batch, manajemen tabungan siswa/lembaga, dan integrasi payment gateway Duitku.",
+    id: "keuangan-tk-pertiwi",
+    title: "Keuangan & Tabungan TK Pertiwi Panongan",
     description:
-      "Aplikasi pengelolaan keuangan institusi pendidikan yang mencakup manajemen tagihan batch SPP siswa, pencatatan transaksi kas masuk & kas keluar dengan proteksi pembatalan (void transaction), mutasi tabungan siswa & lembaga, ekspor laporan keuangan instan ke format PDF dan Excel, serta online payment gateway Duitku.",
-    slug: "ibu-egar_keuangan",
+      "Aplikasi keuangan dan tabungan siswa untuk TK Pertiwi Panongan: kas masuk dan keluar, tagihan SPP batch, tabungan siswa, serta laporan PDF dan Excel.",
+    slug: "keuangan-tk-pertiwi",
     category: "Full-Stack",
-    featured: true,
-    status: "Production",
-    stats: [
-      { label: "Payment Gateway", value: "Duitku API" },
-      { label: "Export Engine", value: "PDF & Excel" },
-      { label: "Sistem Billing", value: "Batch SPP Auto" },
+    status: "Produksi",
+    highlights: [
+      "Catatan kas masuk dan keluar dengan void transaksi dan kategori",
+      "Tabungan siswa: setor, tarik, buku tabungan, dan biaya admin",
+      "Generate tagihan SPP batch dan ekspor laporan PDF/Excel",
     ],
-    architecture: {
-      flow: ["Client (Vue 3 + Tailwind v4)", "Inertia.js Bridge", "Laravel 13 Core & Services", "Duitku Payment Gateway", "MySQL Database"],
-      highlights: [
-        "Fitur batch generate tagihan SPP bulanan otomatis dan pelacakan status pembayaran per siswa",
-        "Audit trail transaksi kas masuk/keluar dengan mekanisme void transparan",
-        "Ekspor laporan keuangan komprehensif harian, bulanan, dan yayasan via DomPDF & Maatwebsite Excel",
-      ],
-    },
-    metrics: {
-      latency: "Instant Export",
-      throughput: "High Integrity",
-    },
-    techStack: ["Laravel 13", "Vue 3", "Inertia.js", "Tailwind CSS v4", "Duitku API", "DomPDF", "MySQL"],
+    stats: [
+      { label: "Backend", value: "Laravel 13" },
+      { label: "Laporan", value: "PDF & Excel" },
+      { label: "Billing", value: "SPP batch" },
+    ],
+    techStack: [
+      "Laravel 13",
+      "Livewire",
+      "Vue 3",
+      "Inertia.js",
+      "Tailwind CSS",
+      "MySQL",
+      "DomPDF",
+      "Maatwebsite Excel",
+    ],
+    image: "/projects/keuangan-tk-pertiwi.webp",
     githubUrl: "https://github.com/F41541/ibu-egar_keuangan",
-    caseStudyUrl: "/projects/ibu-egar_keuangan",
+    caseStudyUrl: "/projects/keuangan-tk-pertiwi",
   },
   {
-    id: "ibu-egar_bimbel-ahe",
-    title: "Sistem Manajemen Operasional & Presensi Bimbel AHE",
-    tagline: "Sistem administrasi bimbingan belajar terpadu dengan multi-role access, penjadwalan tetap, dan live board presensi.",
+    id: "bimbel-ahe-panongan",
+    title: "Operasional Bimbel AHE Unit Panongan",
     description:
-      "Platform operasional bimbel yang melayani cabang bimbingan belajar dengan role Admin, Mentor (Pengajar), dan Staf Presensi. Mendukung pengelolaan cabang, jadwal belajar tetap & fleksibel, portal presensi mentor disertai catatan evaluasi siswa, live board monitoring real-time, serta generator pesan siaran (broadcast) WhatsApp.",
-    slug: "ibu-egar_bimbel-ahe",
+      "Sistem operasional multi-unit untuk Bimbel AHE Panongan: booking sesi belajar, jadwal rutin, buku harian, kuitansi, honor mentor, dan setoran kas.",
+    slug: "bimbel-ahe-panongan",
     category: "Full-Stack",
-    featured: true,
-    status: "Production",
-    stats: [
-      { label: "Akses Peran", value: "Multi-Role RBAC" },
-      { label: "Monitoring", value: "Live Board Presensi" },
-      { label: "Komunikasi", value: "WA Broadcast Gen" },
+    status: "Produksi",
+    highlights: [
+      "Portal terpisah untuk Pemilik, Pengabsen, dan Mentor",
+      "Booking sesi belajar lewat tautan publik dengan alur persetujuan",
+      "Rekap honor, setoran kas, kuitansi, dan audit log",
     ],
-    architecture: {
-      flow: ["Role Interface (Admin/Mentor/Staf)", "Inertia Vue 3", "Laravel 13 Policy Layer", "Live Schedule Engine", "MySQL Database"],
-      highlights: [
-        "Hak akses berbasis peran (RBAC) granular untuk Admin Cabang, Mentor/Tutor, dan Staf Presensi",
-        "Live Board presensi interaktif untuk staf presensi memantau okupansi slot belajar real-time",
-        "Portal khusus mentor untuk absensi mengajar, pengajuan cuti, reschedule sesi, dan evaluasi hasil belajar",
-      ],
-    },
-    metrics: {
-      latency: "Real-Time Board",
-      throughput: "Multi-Branch",
-    },
-    techStack: ["Laravel 13", "Vue 3", "Inertia.js", "Tailwind CSS v4", "Radix Vue", "Ziggy", "MySQL"],
-    githubUrl: "https://github.com/F41541/ibu-egar_bimbel-ahe",
-    caseStudyUrl: "/projects/ibu-egar_bimbel-ahe",
+    stats: [
+      { label: "Stack", value: "Next.js 16" },
+      { label: "Peran", value: "Pemilik, pengabsen, mentor" },
+      { label: "Database", value: "PostgreSQL + Prisma" },
+    ],
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Tailwind CSS v4",
+      "TypeScript",
+    ],
+    image: "/projects/bimbel-ahe.webp",
+    githubUrl: "https://github.com/F41541/bimbel-ahe",
+    caseStudyUrl: "/projects/bimbel-ahe-panongan",
+  },
+  {
+    id: "pesegi-landing-page",
+    title: "Landing Page Kontraktor Pesegi.id",
+    description:
+      "Landing page pesegi.id untuk jasa arsitek dan kontraktor di Cirebon: kalkulator RAB interaktif, portofolio proyek nyata, dan konsultasi via WhatsApp.",
+    slug: "pesegi-landing-page",
+    category: "Frontend & SPA",
+    status: "Produksi",
+    highlights: [
+      "Kalkulator estimasi biaya bangun (RAB) interaktif",
+      "Portofolio proyek 2019–2024 dengan filter kategori",
+      "SEO lokal Ciayumajakuning, schema JSON-LD, dan CTA WhatsApp",
+    ],
+    stats: [
+      { label: "Stack", value: "Astro statis" },
+      { label: "Estimasi", value: "Kalkulator RAB" },
+      { label: "Konversi", value: "CTA WhatsApp" },
+    ],
+    techStack: ["Astro", "Tailwind CSS", "TypeScript", "Static Site"],
+    image: "/projects/pesegi-landing.webp",
+    githubUrl: "https://github.com/F41541/pesegi-landing-page",
+    liveDemoUrl: "https://pesegi.id",
+    caseStudyUrl: "/projects/pesegi-landing-page",
   },
 ];

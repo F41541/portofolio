@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getAllProjects } from "@/lib/projects";
+import { ProjectsIndexClient } from "@/components/projects/ProjectsIndexClient";
+import { ContactCta } from "@/components/sections";
+import { BreadcrumbListJsonLd } from "@/components/seo";
+import { SITE_URL } from "@/lib/utils";
+
+const projects = getAllProjects().map((project) => ({
+  ...project,
+  content: "",
+}));
+---
+
+<BaseLayout
+  title="Proyek & Sistem Aplikasi Web | Laxstudio Dev"
+  description="Studi kasus proyek Laxstudio Dev: ERP SaaS multi-tenant UMKM, sistem keuangan TK Pertiwi Panongan, aplikasi operasional Bimbel AHE, dan landing page kontraktor Pesegi.id."
+  canonical="/projects"
+  ogTitle="Proyek & Sistem Aplikasi Web | Laxstudio Dev"
+  ogDescription="Contoh website dan aplikasi web yang sudah berjalan di produksi bersama Laxstudio Dev."
+>
+  <div class="relative flex-1 flex flex-col overflow-hidden">
+    <BreadcrumbListJsonLd
+      items={[
+        { name: "Beranda", url: SITE_URL },
+        { name: "Proyek", url: `${SITE_URL}/projects` },
+      ]}
+    />
+    <ProjectsIndexClient client:load projects={projects} />
+    <ContactCta />
+  </div>
+</BaseLayout>

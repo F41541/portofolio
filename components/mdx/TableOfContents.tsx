@@ -73,8 +73,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   return (
     <nav className="space-y-3">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-text-muted">
-        <ListCollapse className="w-4 h-4 text-accent-emerald" />
+      <div className="flex items-center gap-2 text-xs font-semibold text-text-muted">
+        <ListCollapse className="w-4 h-4 text-text-muted" />
         <span>Daftar Isi</span>
       </div>
 
@@ -90,9 +90,9 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             >
               <a
                 href={`#${heading.id}`}
-                className={`block transition-colors duration-200 line-clamp-1 ${
+                className={`block transition-colors duration-150 line-clamp-1 ${
                   isActive
-                    ? "text-accent-emerald font-semibold -ml-[13px] pl-3 border-l-2 border-accent-emerald"
+                    ? "text-text-primary font-medium"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
                 onClick={(e) => {

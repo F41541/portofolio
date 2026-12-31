@@ -1,0 +1,135 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  Mail,
+  Clock,
+  Globe2,
+  Calendar,
+  ExternalLink,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { ContactForm } from "@/components/contact";
+import { SOCIAL_LINKS } from "@/lib/navigation";
+import { BreadcrumbListJsonLd } from "@/components/seo";
+import { SITE_URL } from "@/lib/utils";
+---
+
+<BaseLayout
+  title="Kontak & Konsultasi | Laxstudio Dev"
+  description="Hubungi Laxstudio Dev untuk konsultasi website, aplikasi web, sistem bisnis, dan estimasi biaya. Balasan lewat WhatsApp atau email pada hari kerja."
+  canonical="/contact"
+  ogTitle="Kontak & Konsultasi | Laxstudio Dev"
+  ogDescription="Tersedia untuk proyek full-stack web application, frontend modern, dan konsultasi teknis."
+>
+  <div class="relative flex-1 flex flex-col">
+    <BreadcrumbListJsonLd
+      items={[
+        { name: "Beranda", url: SITE_URL },
+        { name: "Kontak", url: `${SITE_URL}/contact` },
+      ]}
+    />
+
+    <section class="pt-16 pb-16 md:pt-20 md:pb-20 relative flex-1 flex flex-col">
+      <Container className="space-y-10">
+        <div class="max-w-2xl space-y-3">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text-primary leading-[1.15]">
+            Hubungi Laxstudio Dev
+          </h1>
+          <p class="text-base sm:text-lg text-text-secondary leading-relaxed">
+            Ceritakan kebutuhan website, aplikasi, atau sistem bisnis Anda. Saya balas lewat email atau WhatsApp pada hari kerja.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="p-6 rounded-2xl border border-border-subtle bg-surface-card space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-muted shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <div class="text-xs text-text-muted">Email</div>
+                  <a
+                    href="mailto:laxstudiodev@gmail.com"
+                    class="text-sm font-medium text-text-primary hover:text-text-secondary transition-colors duration-150"
+                  >
+                    laxstudiodev@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-border-subtle grid grid-cols-2 gap-3 text-xs text-text-secondary">
+                <div class="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-text-muted" />
+                  <span>Balasan &lt; 24 jam</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <Globe2 className="w-3.5 h-3.5 text-text-muted" />
+                  <span>Cirebon, WIB</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-border-subtle text-xs text-text-muted leading-relaxed">
+                <span class="font-medium text-text-primary">Domisili:</span> Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl border border-border-subtle bg-surface-card space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-muted shrink-0">
+                  <Calendar className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 class="text-sm font-medium text-text-primary">Jadwalkan diskusi teknis</h2>
+                  <p class="text-xs text-text-muted mt-0.5">
+                    Bahas lingkup proyek dan perkiraan waktu pengerjaan
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-sm text-text-secondary leading-relaxed">
+                Ingin diskusi soal arsitektur, estimasi, atau kerja sama proyek? Kirim email langsung atau isi formulir di samping.
+              </p>
+
+              <a
+                href="mailto:laxstudiodev@gmail.com?subject=Diskusi%20proyek%20web"
+                class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-surface-elevated hover:bg-surface-ground border border-border-subtle text-text-primary text-xs font-medium transition-colors duration-150"
+              >
+                <span>Kirim email diskusi</span>
+                <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+              </a>
+            </div>
+
+            <div class="p-6 rounded-2xl border border-border-subtle bg-surface-card space-y-3">
+              <div class="text-xs font-medium text-text-muted">
+                Profil dan media sosial
+              </div>
+              <div class="grid grid-cols-1 gap-1">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="py-2.5 border-b border-border-subtle last:border-b-0 flex items-center justify-between group"
+                  >
+                    <div>
+                      <div class="text-sm text-text-primary group-hover:text-text-secondary transition-colors duration-150">
+                        {link.name}
+                      </div>
+                      <div class="text-xs text-text-muted">{link.handle}</div>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <ContactForm client:load />
+          </div>
+        </div>
+      </Container>
+    </section>
+  </div>
+</BaseLayout>

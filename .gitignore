@@ -7,8 +7,8 @@
 # Testing
 /coverage
 
-# Next.js
-/.next/
+# Astro
+/.astro/
 /out/
 
 # Production
@@ -33,9 +33,4 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
-next-env.d.ts
-
-# Storage
-data/orders.json
-data/*.tmp
 

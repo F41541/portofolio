@@ -1,0 +1,31 @@
+---
+title: "Sistem Keuangan & Tabungan TK Pertiwi Panongan"
+subtitle: "Aplikasi keuangan sekolah dan tabungan siswa berbasis Laravel 13, Livewire, dan Vue 3"
+category: "Full-Stack"
+date: "2026-02-05"
+author: "Laxstudio Dev"
+featured: true
+image: "/projects/keuangan-tk-pertiwi.webp"
+tags: ["Laravel 13", "Livewire", "Vue 3", "Inertia.js", "Tailwind CSS", "MySQL", "DomPDF", "Excel"]
+metrics: ["Kas & tabungan siswa", "Billing SPP batch", "Laporan PDF & Excel"]
+githubUrl: "https://github.com/F41541/ibu-egar_keuangan"
+---
+
+## Gambaran Umum Proyek
+
+**Sistem Keuangan & Tabungan TK Pertiwi Panongan** adalah aplikasi manajemen keuangan untuk lembaga pendidikan yang menangani kas masuk dan keluar, tabungan siswa, tagihan SPP, serta pelaporan keuangan. Aplikasi dibangun dengan **Laravel 13**, **Livewire**, **Vue 3**, **Inertia.js**, dan **Tailwind CSS** dengan database relasional.
+
+## Modul Utama
+
+- **Data murid**: pengelolaan murid, cohort, dan kelas dengan relasi yang terjaga.
+- **Tabungan siswa**: setoran, penarikan, buku tabungan per murid, saldo, dan pembayaran biaya administrasi dari tabungan.
+- **Kas dan transaksi**: pencatatan pemasukan dan pengeluaran per kategori, lengkap dengan void/reversal transaksi agar koreksi tetap terekam.
+- **Tagihan SPP**: generate tagihan massal per periode, pembebasan untuk murid tertentu, dan pelacakan status pembayaran.
+- **Laporan**: buku kas, rekap kategori, rekap murid, laporan harian, dan laporan yayasan yang dapat diekspor ke **PDF** dan **Excel**.
+
+## Catatan Teknis
+
+- Service layer terpisah untuk murid, tabungan, transaksi, kategori, reversal, dan ekspor.
+- Transaksi keuangan memakai UUID dan mekanisme pembatalan (void) yang menjaga jejak audit.
+- Ekspor laporan memakai DomPDF dan Maatwebsite Excel.
+- Antarmuka memakai komponen Vue 3 dan Livewire dengan layout responsif.

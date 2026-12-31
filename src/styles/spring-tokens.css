@@ -1,0 +1,35 @@
+/* Motion tokens — one ease-out curve across the site */
+:root {
+  --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-bouncy: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-natural: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-subtle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ease-in-kinetic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-kinetic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --motion-instant: 75ms;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-deliberate: 360ms;
+  --motion-extended: 400ms;
+
+  --stagger-step: 50ms;
+  --stagger-max-cap: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spring-snappy: ease;
+    --spring-bouncy: ease;
+    --spring-natural: ease;
+    --spring-smooth: ease;
+    --spring-subtle: ease;
+    --motion-instant: 0.01ms;
+    --motion-fast: 0.01ms;
+    --motion-normal: 0.01ms;
+    --motion-deliberate: 0.01ms;
+    --motion-extended: 0.01ms;
+  }
+}

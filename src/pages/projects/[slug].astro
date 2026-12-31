@@ -1,0 +1,105 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/Container";
+import { getAllProjects } from "@/lib/projects";
+import { MarkdownContent, TableOfContents } from "@/components/mdx";
+import { ContactCta } from "@/components/sections";
+import { SoftwareApplicationJsonLd, BreadcrumbListJsonLd } from "@/components/seo";
+import { SITE_URL } from "@/lib/utils";
+import {
+  ProjectDetailHeader,
+  ProjectAuthorFooter,
+  ProjectSidebarInfo,
+  ProjectPillars,
+} from "@/components/pages/ProjectDetailParts";
+
+export function getStaticPaths() {
+  return getAllProjects().map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { frontmatter, content } = project;
+const slug = project.slug;
+
+const title = `${frontmatter.title} | Laxstudio Dev`;
+const description =
+  frontmatter.subtitle ||
+  `Detailed architecture and production benchmarks for ${frontmatter.title}.`;
+const url = `${SITE_URL}/projects/${slug}`;
+const formattedDate = new Date(frontmatter.date).toLocaleDateString("id-ID", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
+const ogImage = frontmatter.image ? `${SITE_URL}${frontmatter.image}` : undefined;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/projects/${slug}`}
+  keywords={[...frontmatter.tags, frontmatter.category, "Web Project Case Study"]}
+  ogTitle={title}
+  ogDescription={description}
+  ogType="article"
+  ogImage={ogImage}
+  publishedTime={frontmatter.date}
+>
+  <div class="relative flex-1 flex flex-col overflow-hidden">
+    <SoftwareApplicationJsonLd
+      name={frontmatter.title}
+      description={frontmatter.subtitle || frontmatter.title}
+      authorName={frontmatter.author}
+      authorUrl={SITE_URL}
+      datePublished={frontmatter.date}
+      url={url}
+      keywords={frontmatter.tags}
+      image={frontmatter.image ? `${SITE_URL}${frontmatter.image}` : undefined}
+    />
+    <BreadcrumbListJsonLd
+      items={[
+        { name: "Beranda", url: SITE_URL },
+        { name: "Proyek", url: `${SITE_URL}/projects` },
+        { name: frontmatter.title, url },
+      ]}
+    />
+
+    <section class="pt-16 pb-16 md:pt-20 md:pb-20 border-b border-border-subtle relative">
+      <Container>
+        <ProjectDetailHeader project={project} />
+
+        {frontmatter.image && (
+          <div class="rounded-2xl overflow-hidden border border-border-subtle bg-surface-ground mb-10">
+            <img
+              src={frontmatter.image}
+              alt={`Tampilan ${frontmatter.title}`}
+              class="w-full aspect-[16/9] object-cover object-top"
+            />
+          </div>
+        )}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10">
+          <article class="lg:col-span-8 max-w-none text-text-primary">
+            <MarkdownContent content={content} />
+            <ProjectAuthorFooter project={project} />
+          </article>
+
+          <aside class="hidden lg:block lg:col-span-4">
+            <div class="sticky top-24 space-y-5">
+              <div class="rounded-2xl border border-border-subtle bg-surface-card p-6 space-y-5">
+                <TableOfContents client:load />
+                <ProjectSidebarInfo project={project} formattedDate={formattedDate} />
+              </div>
+              <ProjectPillars />
+            </div>
+          </aside>
+        </div>
+      </Container>
+    </section>
+
+    <ContactCta />
+  </div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  HeroSection,
+  BentoGrid,
+  ProblemSolutionSection,
+  PackagesPreview,
+  ProcessSection,
+  WhySection,
+  TechStackSection,
+  FaqSection,
+  HomeWhatsappCta,
+} from "@/components/sections";
+import { ProfilePageJsonLd, LocalBusinessJsonLd } from "@/components/seo";
+---
+
+<BaseLayout
+  title="Laxstudio Dev | Jasa Pembuatan Website & Aplikasi Web Cirebon"
+  description="Laxstudio Dev membantu UMKM, lembaga pendidikan, dan bisnis di Cirebon membuat website cepat, aplikasi web, dan sistem bisnis. Konsultasi gratis via WhatsApp."
+  canonical="/"
+>
+  <div class="relative flex-1 flex flex-col">
+    <ProfilePageJsonLd />
+    <LocalBusinessJsonLd />
+    <HeroSection />
+    <BentoGrid />
+    <ProblemSolutionSection />
+    <PackagesPreview />
+    <ProcessSection />
+    <WhySection />
+    <TechStackSection client:load />
+    <FaqSection />
+    <HomeWhatsappCta />
+  </div>
+</BaseLayout>

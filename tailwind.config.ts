@@ -2,10 +2,10 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{astro,html,js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./content/**/*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts}",
+    "./content/**/*.{md,mdx}",
   ],
   darkMode: "class",
   theme: {
@@ -37,26 +37,27 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          '"IBM Plex Sans"',
+          "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
-          "'Segoe UI'",
+          '"Segoe UI"',
           "Roboto",
-          "Helvetica",
-          "Arial",
           "sans-serif",
-          "'Apple Color Emoji'",
-          "'Segoe UI Emoji'",
         ],
         mono: [
+          '"IBM Plex Mono"',
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
-          "Monaco",
           "Consolas",
-          "'Liberation Mono'",
-          "'Courier New'",
           "monospace",
         ],
+      },
+      borderRadius: {
+        xl: "0.625rem",
+        "2xl": "0.75rem",
+        "3xl": "1rem",
       },
       container: {
         center: true,

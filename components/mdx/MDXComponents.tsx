@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { ArrowUpRight } from "lucide-react";
 import { CodeBlock } from "./CodeBlock";
 
@@ -44,7 +44,7 @@ function slugifyHeading(node: React.ReactNode): string {
 export const MDXComponents = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
-      className={`mt-10 mb-4 text-3xl font-extrabold tracking-tight text-text-primary scroll-mt-24 ${
+      className={`mt-10 mb-4 text-3xl font-semibold tracking-tight text-text-primary scroll-mt-24 ${
         className || ""
       }`}
       {...props}
@@ -55,7 +55,7 @@ export const MDXComponents = {
     return (
       <h2
         id={headingId}
-        className={`group flex items-center gap-2 mt-12 mb-4 text-2xl font-bold tracking-tight text-text-primary scroll-mt-24 border-b border-border-subtle/50 pb-2 ${
+        className={`group flex items-center gap-2 mt-12 mb-4 text-2xl font-medium tracking-tight text-text-primary scroll-mt-24 border-b border-border-subtle/50 pb-2 ${
           className || ""
         }`}
         {...props}
@@ -65,7 +65,7 @@ export const MDXComponents = {
           <a
             href={`#${headingId}`}
             aria-label="Link to section"
-            className="opacity-0 group-hover:opacity-100 text-accent-emerald transition-opacity ml-1"
+            className="opacity-0 group-hover:opacity-100 text-text-muted transition-opacity ml-1"
           >
             #
           </a>
@@ -88,7 +88,7 @@ export const MDXComponents = {
           <a
             href={`#${headingId}`}
             aria-label="Link to section"
-            className="opacity-0 group-hover:opacity-100 text-accent-emerald transition-opacity ml-1"
+            className="opacity-0 group-hover:opacity-100 text-text-muted transition-opacity ml-1"
           >
             #
           </a>
@@ -136,7 +136,7 @@ export const MDXComponents = {
   ),
   ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
-      className={`my-4 ml-6 list-disc space-y-2 text-text-secondary marker:text-accent-emerald ${
+      className={`my-4 ml-6 list-disc space-y-2 text-text-secondary marker:text-text-muted ${
         className || ""
       }`}
       {...props}
@@ -144,7 +144,7 @@ export const MDXComponents = {
   ),
   ol: ({ className, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
     <ol
-      className={`my-4 ml-6 list-decimal space-y-2 text-text-secondary marker:text-accent-cyan ${
+      className={`my-4 ml-6 list-decimal space-y-2 text-text-secondary marker:text-text-muted ${
         className || ""
       }`}
       {...props}
@@ -158,7 +158,7 @@ export const MDXComponents = {
     ...props
   }: React.HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
-      className={`my-6 border-l-4 border-accent-emerald bg-surface-card/60 rounded-r-lg px-5 py-4 italic text-text-primary backdrop-blur-sm ${
+      className={`my-6 border-l-4 border-border-subtle bg-surface-card/60 rounded-r-lg px-5 py-4 italic text-text-primary ${
         className || ""
       }`}
       {...props}
@@ -186,7 +186,7 @@ export const MDXComponents = {
           href={safeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-0.5 font-medium text-accent-emerald hover:underline ${
+          className={`inline-flex items-center gap-0.5 font-medium text-text-primary underline decoration-border-subtle underline-offset-4 hover:decoration-text-muted ${
             className || ""
           }`}
           {...props}
@@ -201,7 +201,7 @@ export const MDXComponents = {
       return (
         <a
           href={safeHref}
-          className={`font-medium text-accent-emerald hover:underline ${
+          className={`font-medium text-text-primary underline decoration-border-subtle underline-offset-4 hover:decoration-text-muted ${
             className || ""
           }`}
           {...props}
@@ -214,7 +214,7 @@ export const MDXComponents = {
     return (
       <Link
         href={safeHref}
-        className={`font-medium text-accent-emerald hover:underline ${
+        className={`font-medium text-text-primary underline decoration-border-subtle underline-offset-4 hover:decoration-text-muted ${
           className || ""
         }`}
         {...props}

@@ -57,14 +57,14 @@ export const FormField: React.FC<FormFieldProps> = ({
           >
             {icon}
             <span>{label}</span>
-            {required && <span className="text-accent-emerald" aria-hidden="true">*</span>}
+            {required && <span className="text-text-muted" aria-hidden="true">*</span>}
           </label>
           {hint && <span id={hintId} className="text-[11px] text-text-muted">{hint}</span>}
         </div>
       )}
       {renderChildren()}
       {error && (
-        <p id={errorId} role="alert" className="text-[11px] font-mono text-red-400 flex items-center gap-1">
+        <p id={errorId} role="alert" className="text-[11px] font-mono text-red-600 dark:text-red-400 flex items-center gap-1">
           <AlertCircle className="w-3 h-3 flex-shrink-0" />
           <span>{error}</span>
         </p>

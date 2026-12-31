@@ -2,8 +2,18 @@
 
 import * as React from "react";
 import { Sun, Moon } from "lucide-react";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import { cn } from "@/lib/utils";
+
+const STORAGE_KEY = "theme";
+
+function applyTheme(theme: "light" | "dark") {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 interface ThemeToggleProps {
   className?: string;
@@ -14,33 +24,69 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   className,
   showLabel = false,
 }) => {
-  const { theme, toggleTheme, mounted } = useTheme();
+  const [isDark, setIsDark] = React.useState(false);
 
-  // Before mounting, theme defaults to light
-  const isDark = mounted ? theme === "dark" : false;
+  React.useEffect(() => {
+    const sync = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
+    sync();
+
+    const handleToggle = () => {
+      const next = document.documentElement.classList.contains("dark")
+        ? "light"
+        : "dark";
+      applyTheme(next);
+      sync();
+    };
+
+    const handleSet = (event: Event) => {
+      const detail = (event as CustomEvent<"light" | "dark">).detail;
+      if (detail === "dark" || detail === "light") {
+        applyTheme(detail);
+        sync();
+      }
+    };
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) {
+        const next = event.newValue === "dark" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", next === "dark");
+        sync();
+      }
+    };
+
+    window.addEventListener("toggle-theme", handleToggle);
+    window.addEventListener("set-theme", handleSet);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("toggle-theme", handleToggle);
+      window.removeEventListener("set-theme", handleSet);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={() => window.dispatchEvent(new Event("toggle-theme"))}
       suppressHydrationWarning
       className={cn(
-        "flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-surface-elevated/60 hover:bg-surface-elevated border border-border-subtle hover:border-accent-emerald/40 text-text-muted hover:text-text-primary transition-all duration-fast ease-spring-snappy focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald active:scale-95 select-none cursor-pointer",
+        "flex items-center justify-center gap-2 min-h-[40px] min-w-[40px] p-2.5 rounded-lg bg-surface-elevated/60 hover:bg-surface-elevated border border-border-subtle text-text-secondary hover:text-text-primary transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald select-none cursor-pointer",
         className
       )}
       aria-label={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
       title={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
     >
-      <div className="relative w-5 h-5 flex items-center justify-center">
+      <div className="relative w-4 h-4 flex items-center justify-center">
         {isDark ? (
-          <Sun className="w-4 h-4 text-amber-400 transition-transform duration-normal ease-spring-bouncy rotate-0 hover:rotate-90" />
+          <Sun className="w-4 h-4" />
         ) : (
-          <Moon className="w-4 h-4 text-accent-cyan transition-transform duration-normal ease-spring-bouncy -rotate-12 hover:rotate-12" />
+          <Moon className="w-4 h-4" />
         )}
       </div>
       {showLabel && (
         <span className="text-xs font-medium text-text-secondary">
-          {isDark ? "Mode Terang" : "Mode Gelap"}
+          {isDark ? "Mode terang" : "Mode gelap"}
         </span>
       )}
     </button>

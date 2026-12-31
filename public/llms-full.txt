@@ -1,82 +1,78 @@
-# Laxstudio — Dokumentasi Lengkap untuk Model Bahasa & Agen AI (Full Context)
+# Laxstudio Dev — Konteks Lengkap
 
-> Dokumen konteks komprehensif mengenai profil, keahlian teknis, layanan, studi kasus proyek nyata, dan informasi operasional Laxstudio oleh M. Faisal Fahri (S.Kom).
+> Dokumen konteks mengenai Laxstudio Dev: layanan, harga awal, proyek yang sudah berjalan, teknologi, dan informasi kontak.
 
----
+## Identitas
 
-## 1. Identitas Studio & Profil Pengembang
+- **Nama studio**: Laxstudio Dev
+- **Bidang**: Pengembangan website dan aplikasi web untuk UMKM, lembaga pendidikan, kontraktor, retail, dan bisnis.
+- **Lokasi**: Desa Sedonglor, Kecamatan Sedong, Kabupaten Cirebon, Jawa Barat 45189, Indonesia.
+- **Wilayah layanan**: Cirebon, Indramayu, Majalengka, Kuningan (Ciayumajakuning), dan seluruh Indonesia secara online.
+- **Kontak**: WhatsApp +62 878-9438-0774, email laxstudiodev@gmail.com.
+- **GitHub**: https://github.com/F41541
 
-- **Nama Usaha**: Laxstudio (Laxstudio - Jasa Pembuatan Website dan Aplikasi)
-- **Founder & Lead Developer**: M. Faisal Fahri, S.Kom
-- **Gelar & Pendidikan**: Sarjana Komputer (S.Kom) dari Universitas Catur Insan Cendekia (UCIC) Cirebon, Program Studi Teknik Informatika, Lulus dengan IPK 3.64 (Sangat Memuaskan / Pujian).
-- **Fokus Utama**: Arsitektur Full-Stack Web Application, Backend Engineering, Restful API, Integrasi Sistem Pembayaran, Optimasi Database Relasional, dan Frontend Interaktif Berperforma Tinggi.
-- **Lokasi**: Dusun 01 RT 003 / RW 002, Desa Sedonglor, Kecamatan Sedong, Kabupaten Cirebon, Jawa Barat 45189, Indonesia.
-- **Koordinat Wilayah**: Latitude -6.8797, Longitude 108.5714.
-- **Kontak Resmi**:
-  - Email: business@laxstudio.my.id / faisal.fahri.tech@gmail.com
-  - GitHub: https://github.com/F41541
-  - Website: https://laxstudio.my.id
+## Tujuan Situs
 
----
+Situs laxstudio.my.id berfungsi sebagai halaman penarik pelanggan: menunjukkan layanan, bukti proyek nyata, alur kerja, dan jalur konsultasi gratis via WhatsApp.
 
-## 2. Stack Teknologi & Keahlian Teknis
+## Layanan dan Harga Awal
 
-### Backend & Framework
-- **PHP / Laravel (v10 / v11)**: Service pattern architecture, Eloquent ORM tuning, queues & background jobs, form request validation, modular controller design, middleware security.
-- **Inertia.js**: Integrasi monolith modern menghubungkan backend Laravel dengan frontend Vue 3 / React secara mulus tanpa overhead pembuatan REST API terpisah.
-- **Node.js & Next.js (App Router)**: SSR (Server-Side Rendering), SSG (Static Site Generation), Server Actions, API Routes, TypeScript integration.
+| Paket | Harga mulai | Cakupan |
+|---|---|---|
+| Website UMKM, Profil Bisnis & Local SEO | Rp 500.000 | Website profil/landing page Astro, responsif, SEO lokal, tombol WhatsApp, panduan konten |
+| Toko Online & Integrasi Payment Gateway | Rp 1.200.000 | Katalog produk, keranjang, dashboard admin, integrasi Duitku (QRIS/VA), notifikasi webhook |
+| Web App Interaktif, Portal Klien & SaaS MVP | Rp 2.500.000 | Next.js 16, React 19, Prisma ORM, autentikasi, dashboard interaktif |
+| Sistem Informasi Bisnis, POS Kasir & ERP | Rp 3.500.000 | Laravel, Vue 3, Inertia.js, multi-modul, RBAC, ekspor laporan PDF/Excel |
 
-### Frontend & Antarmuka
-- **Vue.js (Vue 3, Composition API, Script Setup)**: State management dengan Pinia, komponen reaktif modular.
-- **React & Next.js**: Komponen fungsional modern, hooks kustom, optimasi Core Web Vitals (skor 100/100).
-- **Tailwind CSS**: Utility-first CSS, dark mode dual-theme system, micro-interactions, responsive mobile-first design.
-- **TypeScript**: Strict static typing untuk keandalan kode tingkat enterprise.
+Biaya akhir menyesuaikan kompleksitas modul dan kebutuhan alur bisnis. Pemesanan dan konsultasi dilakukan melalui WhatsApp.
 
-### Basis Data & Infrastruktur
-- **MySQL & PostgreSQL**: Desain skema normalisasi database, indexing terarah, query optimization, transaksi atomik ACID.
-- **Linux VPS / Cloud Deployment**: Konfigurasi Nginx reverse proxy, Supervisor process management, SSL/TLS Let's Encrypt, automasi deployment via Git.
-- **Payment Gateway**: Integrasi resmi Duitku Payment Gateway (Virtual Account BCA/Mandiri/BNI/BRI/Permata, QRIS, ShopeePay, OVO, DANA, Kartu Kredit) dengan validasi signature HMAC-SHA256 yang aman.
+## Proyek yang Sudah Berjalan
 
----
+### 1. ERP SaaS Multi-Tenant UMKM
 
-## 3. Layanan & Solusi Bisnis
+- Platform ERP multi-tenant untuk UMKM dengan isolasi data per tenant lewat `stancl/tenancy`.
+- Modul: master data produk dan satuan (konversi UoM), pricing editor, resep BOM dengan HPP otomatis, order produksi, inventory movement, purchase order/QC, POS kasir dengan phantom BOM, katalog API publik.
+- Stack: Laravel 12, Livewire, Alpine.js, Vue 3, Inertia.js, Tailwind CSS, MySQL.
+- Repositori: https://github.com/F41541/erp-saas-umkm
 
-1. **Jasa Pembuatan Website Profesional di Cirebon & Nasional**:
-   Pembuatan website profil perusahaan (company profile), landing page promosi produk/jasa, portofolio digital, dan website institusi pendidikan/pemerintahan dengan performa ultra-cepat (skor 100 di Google PageSpeed) dan SEO lokal teroptimasi.
-2. **Pengembangan Aplikasi Web Kustom (Custom Web Application)**:
-   Aplikasi kasir & Point of Sale (POS), sistem inventaris barang/gudang, dashboard analitik manajemen, sistem antrean, dan automasi proses bisnis internal UMKM maupun korporasi.
-3. **Integrasi Payment Gateway & E-Commerce**:
-   Pemasangan sistem pembayaran otomatis digital (QRIS, VA Bank) untuk toko online, reservasi jasa, atau langganan layanan dengan notifikasi webhook instan.
-4. **Maintenance & Modernisasi Aplikasi Warisan (Legacy Code Modernization)**:
-   Refactoring kode usang, peningkatan performa database yang lambat, perbaikan bug keamanan, dan migrasi sistem lama ke stack modern.
+### 2. Sistem Keuangan & Tabungan TK Pertiwi Panongan
 
----
+- Aplikasi keuangan lembaga pendidikan: kas masuk/keluar, void transaksi, kategori, tabungan siswa (setor/tarik/buku tabungan/biaya admin), tagihan SPP batch, laporan PDF dan Excel.
+- Stack: Laravel 13, Livewire, Vue 3, Inertia.js, Tailwind CSS, MySQL, DomPDF, Maatwebsite Excel.
+- Repositori: https://github.com/F41541/ibu-egar_keuangan
 
-## 4. Portofolio Proyek Nyata & Studi Kasus
+### 3. Aplikasi Operasional Bimbel AHE Unit Panongan
 
-### A. ERP SaaS UMKM Multi-Tenant
-- **Deskripsi**: Platform Enterprise Resource Planning berskala Software-as-a-Service untuk usaha mikro dan menengah.
-- **Fitur Utama**: Multi-tenancy dengan isolasi data aman, pencatatan transaksi kasir POS, manajemen stok multi-gudang, laporan laba rugi otomatis, dan dashboard telemetry.
-- **Teknologi**: Laravel 11, Vue 3, Inertia.js, Tailwind CSS, MySQL.
-- **URL Studi Kasus**: https://laxstudio.my.id/projects/erp-saas-umkm
+- Sistem operasional multi-unit untuk Bimbel AHE (unit Panongan, Karangwuni, Ciawijapura).
+- Peran: Pemilik, Pengabsen, Mentor.
+- Fitur: booking sesi belajar via tautan publik, persetujuan booking, jadwal rutin dan jadwal bebas, ruang kelas, buku harian, catatan akademik, evaluasi, kuitansi, honor mentor, setoran kas, rekap bulanan, audit log.
+- Stack: Next.js 16, React 19, Prisma ORM, PostgreSQL, Tailwind CSS v4, TypeScript.
+- Repositori: https://github.com/F41541/bimbel-ahe
 
-### B. Sistem Manajemen Bimbingan Belajar (Bimbel Ahe)
-- **Deskripsi**: Aplikasi operasional lengkap untuk pusat bimbingan belajar anak.
-- **Fitur Utama**: Manajemen biodata siswa dan guru, penjadwalan kelas per sesi, pencatatan tagihan dan pembayaran SPP, laporan rekapitulasi kehadiran dan keuangan bulanan.
-- **Teknologi**: Laravel, Inertia.js, Vue.js, Tailwind CSS.
-- **URL Studi Kasus**: https://laxstudio.my.id/projects/ibu-egar_bimbel-ahe
+### 4. Landing Page Kontraktor Pesegi.id
 
-### C. Sistem Pencatatan Keuangan Terintegrasi
-- **Deskripsi**: Sistem manajemen kas dan buku kas masuk/keluar untuk pemantauan arus kas bisnis secara real-time.
-- **Fitur Utama**: Pencatatan arus kas dengan kategori fleksibel, rekonsiliasi kas harian, ekspor laporan ke Excel/PDF, dan visualisasi grafik performa finansial bulanan.
-- **Teknologi**: Laravel, Vue.js, Inertia.js, MySQL.
-- **URL Studi Kasus**: https://laxstudio.my.id/projects/ibu-egar_keuangan
+- Situs pemasaran untuk studio arsitektur dan kontraktor Pesegi.id di Palimanan, Cirebon.
+- Fitur: hero proyek unggulan, kalkulator estimasi biaya (RAB) interaktif, portofolio proyek 2019–2024 dengan filter kategori, alur kerja 7 langkah, FAQ, SEO lokal, dan CTA WhatsApp.
+- Stack: Astro (static site generation), Tailwind CSS, TypeScript.
+- Demo: https://pesegi.id
+- Repositori: https://github.com/F41541/pesegi-landing-page
 
----
+## Teknologi
 
-## 5. Wilayah Layanan & Penargetan SEO Lokal
+- **Frontend**: Astro, React 19, Next.js 16, Vue 3, Inertia.js, Tailwind CSS, TypeScript.
+- **Backend**: Laravel 12/13, Livewire, PHP 8.3+, REST API, webhook.
+- **Database**: MySQL, PostgreSQL, Prisma ORM.
+- **Lainnya**: Docker, Nginx, Linux VPS, integrasi payment gateway Duitku.
 
-Laxstudio melayani klien secara lokal (on-site) dan seluruh Indonesia (remote):
-- **Kecamatan Sedong**: Desa Sedonglor, Sedongkidul, Panongan, Winduhaji, Karangkendal, Putat, Kertawangun, dll.
-- **Kecamatan Sekitar**: Lemahabang, Sindanglaut, Susukanlebak, Karangwareng, Beber, Astanajapura.
-- **Wilayah Kota & Kabupaten**: Kabupaten Cirebon, Kota Cirebon, Kuningan, Majalengka, Indramayu (Wilayah III Cirebon), serta seluruh kota di Indonesia secara online.
+## Cara Kerja
+
+1. Konsultasi via WhatsApp: lingkup kebutuhan, masalah, dan target waktu.
+2. Proposal dan estimasi biaya serta jadwal.
+3. Desain dan pengembangan dengan laporan progres berkala.
+4. Rilis, serah terima kode dan aset, serta panduan penggunaan.
+
+## Kontak
+
+- WhatsApp: https://wa.me/6287894380774
+- Email: laxstudiodev@gmail.com
+- Situs: https://laxstudio.my.id

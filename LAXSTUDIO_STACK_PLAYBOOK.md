@@ -1,6 +1,6 @@
-# LAXSTUDIO TECH STACK PLAYBOOK
+# Laxstudio Dev — Tech Stack Playbook
 *Master Architectural Blueprint, Service Tiering Matrix & Engineering Standards*
-**Author:** Laxstudio — M. Faisal Fahri (S.Kom)
+**Author:** Laxstudio Dev
 **Version:** 1.0.0 — Production Standard
 
 ---

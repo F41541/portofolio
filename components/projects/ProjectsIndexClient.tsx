@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SearchFilterBar } from "@/components/ui/SearchFilterBar";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
 
 export interface ProjectsIndexClientProps {
   projects: Project[];
@@ -81,62 +81,51 @@ export const ProjectsIndexClient: React.FC<ProjectsIndexClientProps> = ({
   }, [projects, searchQuery, selectedCategory]);
 
   return (
-    <section className="pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border-subtle/60 relative">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 right-1/4 w-[500px] h-[300px] bg-accent-emerald/5 blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-[400px] h-[250px] bg-accent-cyan/5 blur-[120px] pointer-events-none -z-10" />
-
+    <section className="pt-16 pb-16 md:pt-20 md:pb-20 border-b border-border-subtle">
       <Container>
-        {/* Hero Header */}
-        <div className="max-w-3xl mb-12 space-y-4">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-text-primary leading-[1.15]">
-            Proyek Rekayasa &amp;{" "}
-            <span className="bg-gradient-to-r from-accent-emerald to-accent-cyan bg-clip-text text-transparent">
-              Aplikasi Web
-            </span>
+        <div className="max-w-2xl mb-10 space-y-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text-primary leading-[1.15]">
+            Proyek dan studi kasus
           </h1>
-          <p className="text-base sm:text-lg text-text-secondary leading-relaxed">
-            Aplikasi web full-stack produksi, microservices RESTful API, integrasi payment gateway, dan sistem komponen UI interaktif performa tinggi.
+          <p className="text-base text-text-secondary leading-relaxed">
+            Website dan aplikasi yang sudah berjalan di produksi: sistem ERP multi-tenant, keuangan TK Pertiwi Panongan, operasional Bimbel AHE, dan landing page kontraktor Pesegi.id.
           </p>
         </div>
 
-        {/* Filter & Search Bar */}
         <SearchFilterBar
-          className="mb-10"
+          className="mb-8"
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           categories={categories}
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
-          searchPlaceholder="Cari proyek berdasarkan teknologi (Laravel, Vue 3, Next.js, Redis, PostgreSQL)..."
+          searchPlaceholder="Cari proyek atau teknologi"
         />
 
-        {/* Results Stats */}
-        <div className="flex items-center justify-between mb-6 text-xs text-text-muted">
-          <span>
-            Menampilkan <strong className="text-text-primary">{filteredProjects.length}</strong> dari {projects.length} proyek
-            {selectedCategory !== "Semua" && (
-              <> dalam kategori <span className="text-accent-emerald font-medium">[{selectedCategory}]</span></>
-            )}
-            {searchQuery && (
-              <> yang cocok dengan &ldquo;<span className="text-accent-cyan">{searchQuery}</span>&rdquo;</>
-            )}
-          </span>
+        <div className="mb-6 text-xs font-mono text-text-muted">
+          Menampilkan {filteredProjects.length} dari {projects.length} proyek
+          {selectedCategory !== "Semua" && (
+            <> · kategori {selectedCategory}</>
+          )}
+          {searchQuery && (
+            <> · kata kunci &ldquo;{searchQuery}&rdquo;</>
+          )}
         </div>
 
-        {/* Projects Grid */}
         {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         ) : (
-          <div className="py-16 text-center rounded-2xl border border-dashed border-border-subtle bg-surface-card/30">
-            <Sparkles className="w-8 h-8 text-accent-emerald mx-auto mb-3 opacity-60" />
-            <h3 className="text-lg font-semibold text-text-primary">Tidak ada proyek yang cocok</h3>
+          <div className="py-16 text-center rounded-2xl border border-border-subtle bg-surface-card">
+            <Search className="w-6 h-6 text-text-muted mx-auto mb-3" />
+            <h3 className="text-base font-medium text-text-primary">
+              Tidak ada proyek yang cocok
+            </h3>
             <p className="mt-1 text-sm text-text-secondary">
-              Coba gunakan kata kunci pencarian lain atau ubah filter kategori.
+              Coba kata kunci lain atau ubah filter kategori.
             </p>
             <Button
               onClick={() => {
@@ -145,9 +134,9 @@ export const ProjectsIndexClient: React.FC<ProjectsIndexClientProps> = ({
               }}
               variant="secondary"
               size="sm"
-              className="mt-4 border-accent-emerald/40 text-accent-emerald hover:bg-accent-emerald/10"
+              className="mt-4"
             >
-              Reset semua filter
+              Reset filter
             </Button>
           </div>
         )}

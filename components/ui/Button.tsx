@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -20,23 +20,23 @@ export function getButtonStyles({
   className,
 }: ButtonStyleOptions = {}): string {
   const baseStyles =
-    "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-fast ease-spring-snappy focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-surface-ground disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none select-none active:scale-[0.97]";
+    "inline-flex items-center justify-center font-medium rounded-lg transition-colors duration-150 ease-spring-smooth focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-surface-ground disabled:opacity-50 disabled:pointer-events-none select-none active:scale-[0.98]";
 
   const variantStyles: Record<ButtonVariant, string> = {
     primary:
-      "bg-accent-emerald text-white font-semibold shadow-md shadow-accent-emerald/20 hover:bg-emerald-600 hover:shadow-lg hover:shadow-accent-emerald/25 active:shadow-sm border border-emerald-500/30",
+      "bg-accent-emerald text-white dark:text-[#14120f] font-semibold hover:bg-emerald-700 dark:hover:bg-[#5acb97] border border-transparent",
     secondary:
-      "bg-surface-card text-text-primary hover:bg-surface-elevated hover:border-accent-emerald/50 border border-border-subtle shadow-sm active:bg-surface-ground",
+      "bg-surface-elevated text-text-primary hover:bg-surface-card border border-border-subtle",
     outline:
-      "border border-border-subtle hover:border-accent-emerald/70 text-text-primary bg-transparent hover:bg-surface-elevated/50",
+      "border border-border-subtle hover:border-text-muted/60 text-text-primary bg-transparent hover:bg-surface-elevated/60",
     ghost:
-      "text-text-secondary hover:text-text-primary hover:bg-surface-elevated/80 active:bg-surface-elevated bg-transparent",
+      "text-text-secondary hover:text-text-primary hover:bg-surface-elevated active:bg-surface-elevated bg-transparent",
   };
 
   const sizeStyles: Record<ButtonSize, string> = {
-    sm: "min-h-[38px] sm:min-h-[40px] px-3.5 text-xs gap-1.5",
-    md: "min-h-[44px] px-4 text-sm gap-2",
-    lg: "min-h-[48px] px-6 text-base gap-2.5",
+    sm: "min-h-[36px] px-3 text-xs gap-1.5",
+    md: "min-h-[40px] px-4 text-sm gap-2",
+    lg: "min-h-[44px] px-5 text-sm gap-2",
   };
 
   return cn(baseStyles, variantStyles[variant], sizeStyles[size], className);

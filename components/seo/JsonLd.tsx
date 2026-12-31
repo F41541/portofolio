@@ -45,7 +45,7 @@ export interface BreadcrumbListJsonLdProps {
 import { SITE_URL } from "@/lib/utils";
 
 const DEFAULT_SITE_URL = SITE_URL;
-const DEFAULT_NAME = "M. Faisal Fahri";
+const DEFAULT_NAME = "Laxstudio Dev";
 
 /**
  * Generic JsonLd script wrapper
@@ -61,40 +61,36 @@ export function JsonLd({ schema }: { schema: Record<string, unknown> | Array<Rec
 }
 
 /**
- * Helper to generate Person schema
+ * Helper to generate Organization schema
  */
-export function generatePersonSchema(props?: PersonJsonLdProps) {
+export function generateOrganizationSchema(props?: PersonJsonLdProps) {
   const url = props?.url || DEFAULT_SITE_URL;
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${url}/#person`,
+    "@type": "Organization",
+    "@id": `${url}/#organization`,
     name: props?.name || DEFAULT_NAME,
-    alternateName: props?.alternateName || ["Faisal Fahri", "F41541"],
-    jobTitle: props?.jobTitle || "Full-Stack Web Developer",
+    alternateName: props?.alternateName || ["Laxstudio Dev", "Laxstudio Dev Cirebon"],
     description:
       props?.description ||
-      "Full-Stack Web Developer specializing in Laravel, Vue.js, React, Next.js, and modern high-performance web architecture.",
+      "Studio pengembangan website dan aplikasi web untuk UMKM, lembaga pendidikan, dan bisnis di Cirebon serta Ciayumajakuning.",
     url,
-    sameAs: props?.sameAs || [
-      "https://github.com/F41541",
-    ],
+    logo: `${DEFAULT_SITE_URL}/favicon.svg`,
+    email: "laxstudiodev@gmail.com",
+    telephone: "+6287894380774",
+    sameAs: props?.sameAs || ["https://github.com/F41541"],
     knowsAbout: props?.knowsAbout || [
       "Laravel & PHP",
       "Vue.js & Inertia.js",
       "React & Next.js",
+      "Astro",
       "TypeScript",
       "RESTful API & Webhooks",
       "MySQL & PostgreSQL",
       "Tailwind CSS",
-      "Docker",
       "Multi-Tenancy Architecture",
       "Payment Gateway Integration",
     ],
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: props?.alumniOf || "Universitas Catur Insan Cendekia (UCIC) Cirebon",
-    },
     ...(props?.image ? { image: props.image } : {}),
   };
 }
@@ -104,22 +100,21 @@ export function generatePersonSchema(props?: PersonJsonLdProps) {
  */
 export function generateProfilePageSchema(props?: ProfilePageJsonLdProps) {
   const url = props?.url || DEFAULT_SITE_URL;
-  const person = generatePersonSchema(props?.person);
-  // Remove @context when embedding Person inside ProfilePage mainEntity
-  const { "@context": _ctx, ...embeddedPerson } = person;
+  const organization = generateOrganizationSchema(props?.person);
+  const { "@context": _ctx, ...embeddedOrganization } = organization;
 
   return {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": `${url}/#profile`,
+    "@type": "AboutPage",
+    "@id": `${url}/#about`,
     url,
-    name: props?.name || `Laxstudio | ${person.name}`,
+    name: props?.name || "Tentang Laxstudio Dev",
     description:
       props?.description ||
-      "Portfolio and technical case studies of Laxstudio by M. Faisal Fahri — Full-Stack Web Developer specializing in Laravel, Vue.js, React, and Next.js modern web applications.",
+      "Profil Laxstudio Dev, studio pengembangan website dan aplikasi web di Cirebon.",
     mainEntity: {
-      ...embeddedPerson,
-      "@id": `${DEFAULT_SITE_URL}/#person`,
+      ...embeddedOrganization,
+      "@id": `${DEFAULT_SITE_URL}/#organization`,
     },
   };
 }
@@ -147,7 +142,7 @@ export function generateSoftwareApplicationSchema(props: SoftwareApplicationJson
     applicationCategory: props.applicationCategory || "DeveloperApplication",
     operatingSystem: props.operatingSystem || "Cloud / Linux / Web",
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: authorName,
       url: authorUrl,
     },
@@ -206,19 +201,19 @@ export function generateLocalBusinessSchema(props?: LocalBusinessJsonLdProps) {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${url}/#localbusiness`,
-    name: props?.name || "Laxstudio - Jasa Pembuatan Website dan Aplikasi",
+    name: props?.name || "Laxstudio Dev - Jasa Pembuatan Website dan Aplikasi",
     alternateName: [
-      "Laxstudio",
-      "Laxstudio Cirebon",
-      "Laxstudio - Jasa Pembuatan Website & Aplikasi Cirebon",
+      "Laxstudio Dev",
+      "Laxstudio Dev Cirebon",
+      "Laxstudio Dev - Jasa Pembuatan Website & Aplikasi Cirebon",
     ],
     description:
       props?.description ||
-      "Layanan profesional jasa pembuatan website, sistem aplikasi web, ERP, dan kasir POS di Cirebon, Sedong, dan Ciayumajakuning oleh Laxstudio (M. Faisal Fahri).",
+      "Laxstudio Dev menyediakan jasa pembuatan website, aplikasi web, ERP, dan sistem kasir untuk UMKM, lembaga pendidikan, dan bisnis di Cirebon, Sedong, dan Ciayumajakuning.",
     url,
     telephone: props?.telephone || "+6287894380774",
     priceRange: props?.priceRange || "Rp 500.000 - Rp 15.000.000+",
-    image: props?.image || `${DEFAULT_SITE_URL}/icon.png`,
+    image: props?.image || `${DEFAULT_SITE_URL}/og-image.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Desa Sedonglor, Kecamatan Sedong, Kabupaten Cirebon",
@@ -242,11 +237,7 @@ export function generateLocalBusinessSchema(props?: LocalBusinessJsonLdProps) {
       { "@type": "AdministrativeArea", name: "Majalengka" },
       { "@type": "AdministrativeArea", name: "Indramayu" },
     ],
-    founder: {
-      "@type": "Person",
-      "@id": `${DEFAULT_SITE_URL}/#person`,
-      name: DEFAULT_NAME,
-    },
+    email: "laxstudiodev@gmail.com",
     sameAs: [
       "https://github.com/F41541",
     ],
@@ -302,7 +293,7 @@ export function generateServiceCatalogSchema(props: ServiceCatalogJsonLdProps) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Laxstudio Tech Stack & Service Catalog",
+    name: "Katalog layanan Laxstudio Dev",
     itemListElement: props.services.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -313,7 +304,7 @@ export function generateServiceCatalogSchema(props: ServiceCatalogJsonLdProps) {
         category: service.category,
         provider: {
           "@type": "ProfessionalService",
-          name: "Laxstudio",
+          name: "Laxstudio Dev",
           url: DEFAULT_SITE_URL,
         },
         offers: {

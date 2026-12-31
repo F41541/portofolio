@@ -1,0 +1,69 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Container } from "@/components/ui/Container";
+import { BreadcrumbListJsonLd } from "@/components/seo";
+import { ContactCta } from "@/components/sections";
+import { SITE_URL } from "@/lib/utils";
+
+const whatsappMessage = encodeURIComponent(
+  "Halo Laxstudio Dev, saya ingin mengecek status pesanan / invoice layanan saya. Berikut detail pesanan saya:"
+);
+const whatsappUrl = `https://wa.me/6287894380774?text=${whatsappMessage}`;
+---
+
+<BaseLayout
+  title="Cek Status Pesanan & Invoice | Laxstudio Dev"
+  description="Konfirmasi status pesanan, tagihan, dan invoice layanan web development Laxstudio Dev langsung melalui WhatsApp resmi."
+  canonical="/invoices"
+  ogTitle="Cek Status Pesanan & Invoice | Laxstudio Dev"
+  ogDescription="Konfirmasi status pesanan dan invoice layanan Laxstudio Dev langsung via WhatsApp."
+>
+  <div class="relative flex-1 flex flex-col">
+    <BreadcrumbListJsonLd
+      items={[
+        { name: "Beranda", url: SITE_URL },
+        { name: "Cek Status & Invoice", url: `${SITE_URL}/invoices` },
+      ]}
+    />
+
+    <section class="pt-16 pb-16 md:pt-20 md:pb-20 border-b border-border-subtle">
+      <Container className="space-y-10">
+        <div class="max-w-2xl space-y-3">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text-primary leading-[1.15]">
+            Cek status pesanan dan invoice
+          </h1>
+          <p class="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl">
+            Proses pemesanan dan konfirmasi pembayaran layanan Laxstudio Dev ditangani langsung melalui WhatsApp resmi. Hubungi kami untuk mengecek status pesanan, tagihan, atau meminta salinan invoice.
+          </p>
+        </div>
+
+        <div class="max-w-2xl">
+          <div class="p-6 sm:p-8 rounded-2xl border border-border-subtle bg-surface-card space-y-4">
+            <h2 class="text-lg font-medium text-text-primary">Konfirmasi via WhatsApp</h2>
+            <p class="text-sm text-text-secondary leading-relaxed">
+              Kirimkan nama pemesan, nama paket, dan nomor pesanan Anda (jika ada). Saya bantu cek status pesanan Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent-emerald text-white dark:text-[#14120f] font-medium text-sm hover:bg-emerald-700 dark:hover:bg-[#5acb97] transition-colors duration-150"
+              >
+                Hubungi via WhatsApp
+              </a>
+              <a
+                href="/store"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-border-subtle bg-surface-elevated text-text-primary font-medium text-sm hover:border-text-muted/40 transition-colors duration-150"
+              >
+                Lihat paket layanan
+              </a>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <ContactCta />
+  </div>
+</BaseLayout>

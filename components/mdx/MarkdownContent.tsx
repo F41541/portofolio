@@ -212,7 +212,7 @@ function parseInlineMarkdown(text: string): React.ReactNode {
       remaining = remaining.substring(first.index + first.match[0].length);
     } else if (first.type === "italic") {
       parts.push(
-        <em key={`em-${key++}`} className="italic text-text-primary">
+        <em key={`em-${key++}`} className="font-medium not-italic text-text-primary">
           {first.match[1]}
         </em>
       );
@@ -221,7 +221,7 @@ function parseInlineMarkdown(text: string): React.ReactNode {
       parts.push(
         <code
           key={`c-${key++}`}
-          className="rounded bg-surface-elevated px-1.5 py-0.5 font-mono text-xs text-accent-emerald border border-border-subtle"
+          className="rounded bg-surface-elevated px-1.5 py-0.5 font-mono text-xs text-text-primary border border-border-subtle"
         >
           {first.match[1]}
         </code>

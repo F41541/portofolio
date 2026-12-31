@@ -1,0 +1,33 @@
+---
+title: "Aplikasi Operasional Bimbel AHE Unit Panongan"
+subtitle: "Sistem multi-unit untuk operasional bimbingan belajar: booking sesi, jadwal, buku harian, kuitansi, dan honor mentor"
+category: "Full-Stack"
+date: "2026-01-28"
+author: "Laxstudio Dev"
+featured: true
+image: "/projects/bimbel-ahe.webp"
+tags: ["Next.js 16", "React 19", "Prisma ORM", "PostgreSQL", "Tailwind CSS v4", "TypeScript"]
+metrics: ["Multi-unit", "Booking sesi publik", "Portal 3 peran"]
+githubUrl: "https://github.com/F41541/bimbel-ahe"
+---
+
+## Gambaran Umum Proyek
+
+**Aplikasi Operasional Bimbel AHE Unit Panongan** adalah sistem operasional untuk jaringan bimbingan belajar Anak Hebat (AHE). Aplikasi melayani beberapa unit (Panongan, Karangwuni, Ciawijapura) dengan tiga peran utama: **Pemilik**, **Pengabsen**, dan **Mentor**.
+
+Dibangun dengan **Next.js 16**, **React 19**, **Prisma ORM**, **PostgreSQL**, dan **Tailwind CSS v4**, aplikasi mencakup alur harian bimbel dari booking sesi hingga rekap keuangan.
+
+## Modul Utama
+
+- **Portal Pemilik**: data master unit, murid, mentor, program, tarif, jadwal, persetujuan booking, rekap bulanan, rekap honor, payroll, setoran kas, dan audit log.
+- **Portal Pengabsen**: persetujuan booking, direktori, pengelolaan jadwal harian, dan evaluasi.
+- **Portal Mentor**: agenda mengajar, kalender, buku harian, catatan akademik, evaluasi, tagihan buku, dan rekap honor.
+- **Booking sesi publik**: wali murid dapat memilih sesi belajar lewat tautan booking, lalu pengajuan masuk ke antrean persetujuan.
+- **Jadwal rutin dan jadwal bebas**: pengelolaan jadwal tetap mingguan (SKS/SRJ), ruang kelas, dan penempatan mentor.
+- **Keuangan operasional**: kuitansi pembayaran, setoran kas, honor mentor, dan rekap eksekutif.
+
+## Catatan Teknis
+
+- Autentikasi berbasis JWT dengan sesi aman dan pembatasan akses per peran.
+- Prisma ORM dengan PostgreSQL untuk data multi-unit.
+- Tampilan mobile-friendly untuk kebutuhan operasional harian di unit.
