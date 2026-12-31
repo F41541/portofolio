@@ -1,9 +1,6 @@
 import * as React from "react";
 import { Link } from "@/components/ui/Link";
 import {
-  Github,
-  Linkedin,
-  Twitter,
   Mail,
   ArrowUpRight,
   MessageSquare,
@@ -22,12 +19,6 @@ import {
 export const Footer: React.FC = () => {
   const getSocialIcon = (name: string) => {
     switch (name) {
-      case "GitHub":
-        return <Github className="w-4 h-4" />;
-      case "LinkedIn":
-        return <Linkedin className="w-4 h-4" />;
-      case "Twitter / X":
-        return <Twitter className="w-4 h-4" />;
       case "Email":
         return <Mail className="w-4 h-4" />;
       case "WhatsApp":

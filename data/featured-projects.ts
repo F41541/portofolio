@@ -11,6 +11,12 @@ export interface FeaturedProject {
     value: string;
   }[];
   techStack: string[];
+  spec: {
+    stack: string;
+    database: string;
+    role: string;
+    meta: string;
+  };
   image: string;
   githubUrl?: string;
   liveDemoUrl?: string;
@@ -46,8 +52,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Stancl Tenancy",
       "MySQL",
     ],
+    spec: { stack: "Laravel 12 · Vue 3", database: "MySQL", role: "Full-stack", meta: "modules: 6 · api: publik" },
     image: "/projects/erp-saas-umkm.webp",
-    githubUrl: "https://github.com/F41541/erp-saas-umkm",
     caseStudyUrl: "/projects/erp-saas-umkm",
   },
   {
@@ -78,8 +84,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "DomPDF",
       "Maatwebsite Excel",
     ],
+    spec: { stack: "Laravel 13 · Livewire", database: "MySQL", role: "Full-stack", meta: "modul: kas · tabungan · SPP" },
     image: "/projects/keuangan-tk-pertiwi-1.webp",
-    githubUrl: "https://github.com/F41541/ibu-egar_keuangan",
     caseStudyUrl: "/projects/keuangan-tk-pertiwi",
   },
   {
@@ -108,8 +114,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Tailwind CSS v4",
       "TypeScript",
     ],
+    spec: { stack: "Next.js 16 · Prisma", database: "PostgreSQL", role: "Full-stack", meta: "peran: 3 portal · multi-unit" },
     image: "/projects/bimbel-ahe-1.webp",
-    githubUrl: "https://github.com/F41541/bimbel-ahe",
     caseStudyUrl: "/projects/bimbel-ahe-panongan",
   },
   {
@@ -131,8 +137,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       { label: "Konversi", value: "CTA WhatsApp" },
     ],
     techStack: ["Astro", "Tailwind CSS", "TypeScript", "Static Site"],
+    spec: { stack: "Astro · Tailwind CSS", database: "Static site", role: "Frontend", meta: "kalkulator RAB · SEO lokal" },
     image: "/projects/pesegi-landing.webp",
-    githubUrl: "https://github.com/F41541/pesegi-landing-page",
     liveDemoUrl: "https://pesegi.id",
     caseStudyUrl: "/projects/pesegi-landing-page",
   },

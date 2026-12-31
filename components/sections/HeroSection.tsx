@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Link } from "@/components/ui/Link";
-import { ArrowRight, Check, MessageSquare } from "lucide-react";
+import { HeroSpecCard } from "@/components/sections/HeroSpecCard";
+import { ArrowRight, MessageSquare } from "lucide-react";
 
 const WHATSAPP_URL =
   "https://wa.me/6287894380774?text=" +
@@ -74,71 +74,8 @@ export function HeroSection() {
             </p>
           </div>
 
-          {/* Right: project spec sheet, built from real case study data */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-border-subtle bg-surface-card p-6 sm:p-7 shadow-sm">
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-border-subtle">
-                <span className="text-xs text-text-muted">Spesifikasi proyek</span>
-                <span className="text-xs font-mono text-text-muted">2026</span>
-              </div>
-
-              <div className="pt-5 space-y-2">
-                <h2 className="text-lg sm:text-xl font-medium tracking-tight text-text-primary">
-                  ERP SaaS Multi-Tenant UMKM
-                </h2>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  Platform operasional bisnis dengan tenant terisolasi, gudang, manufaktur, dan POS.
-                </p>
-              </div>
-
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-6 mt-4 border-y border-border-subtle text-sm">
-                <div>
-                  <dt className="text-xs text-text-muted">Stack</dt>
-                  <dd className="text-text-primary mt-0.5">Laravel 12 · Vue 3</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-text-muted">Database</dt>
-                  <dd className="text-text-primary mt-0.5">MySQL</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-text-muted">Peran</dt>
-                  <dd className="text-text-primary mt-0.5">Full-stack</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-text-muted">Status</dt>
-                  <dd className="text-text-primary mt-0.5 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
-                    Produksi
-                  </dd>
-                </div>
-              </dl>
-
-              <ul className="pt-5 space-y-2.5 text-sm text-text-secondary">
-                {[
-                  "Multi-tenant dengan subdomain terisolasi",
-                  "Procurement, stok, QC, dan manufaktur",
-                  "POS kasir dan katalog API publik",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="w-3.5 h-3.5 text-text-muted mt-1 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between">
-                <span className="text-xs font-mono text-text-muted">
-                  modules: 6 · api: publik
-                </span>
-                <Link
-                  href="/projects/erp-saas-umkm"
-                  className="inline-flex items-center gap-1.5 text-sm text-text-primary hover:text-text-secondary transition-colors duration-150"
-                >
-                  <span>Baca studi kasus</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+            <HeroSpecCard />
           </div>
         </div>
 

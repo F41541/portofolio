@@ -41,12 +41,6 @@ export const PROJECTS_DATA: ProjectItem[] = FEATURED_PROJECTS.map((p) => ({
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
-    name: "GitHub",
-    href: "https://github.com/F41541",
-    handle: "@F41541",
-    external: true,
-  },
-  {
     name: "Email",
     href: "mailto:laxstudiodev@gmail.com",
     handle: "laxstudiodev@gmail.com",

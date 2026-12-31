@@ -68,7 +68,7 @@ const reasons = [
   },
   {
     title: "Kode dan aset milik Anda",
-    desc: "Repositori, domain, dan aset diserahkan. Tidak ada penguncian ke vendor tertentu.",
+    desc: "Kode sumber, domain, dan aset diserahkan. Tidak ada penguncian ke vendor tertentu.",
   },
 ];
 
@@ -265,7 +265,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="max-w-3xl space-y-3">
+        <div className="max-w-3xl lg:max-w-none space-y-3">
           {faqs.map((faq) => (
             <details
               key={faq.q}

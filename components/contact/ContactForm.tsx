@@ -293,7 +293,7 @@ export const ContactForm: React.FC = () => {
 
   return (
     <div className="rounded-2xl border border-border-subtle bg-surface-card p-6 sm:p-8 md:p-10">
-      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-7" noValidate>
         <div className="space-y-1.5">
           <div className="text-xs text-text-muted">Formulir kontak</div>
           <h2 className="text-xl sm:text-2xl font-medium text-text-primary tracking-tight">
@@ -353,7 +353,7 @@ export const ContactForm: React.FC = () => {
             <Layers className="w-3.5 h-3.5 text-text-muted" />
             Lingkup proyek
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {SCOPE_OPTIONS.map((opt) => {
               const isSelected = formData.scope === opt.id;
               return (
@@ -361,7 +361,7 @@ export const ContactForm: React.FC = () => {
                   key={opt.id}
                   type="button"
                   onClick={() => setFormData((p) => ({ ...p, scope: opt.id }))}
-                  className={`p-3.5 rounded-xl border text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald active:scale-[0.98] ${
+                  className={`p-4 rounded-xl border text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald active:scale-[0.98] ${
                     isSelected
                       ? "bg-surface-elevated border-text-muted/50 text-text-primary"
                       : "bg-surface-ground border-border-subtle hover:border-text-muted/40 text-text-secondary hover:text-text-primary"
@@ -396,7 +396,7 @@ export const ContactForm: React.FC = () => {
           error={touched.message ? errors.message : undefined}
         >
           <Textarea
-            rows={4}
+            rows={5}
             placeholder="Gambaran sistem yang ingin dibangun, fitur utama, target waktu, atau kendala saat ini"
             value={formData.message}
             onChange={(e) => handleChange("message", e.target.value)}

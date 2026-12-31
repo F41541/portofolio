@@ -78,7 +78,6 @@ export function generateOrganizationSchema(props?: PersonJsonLdProps) {
     logo: `${DEFAULT_SITE_URL}/favicon.svg`,
     email: "laxstudiodev@gmail.com",
     telephone: "+6287894380774",
-    sameAs: props?.sameAs || ["https://github.com/F41541"],
     knowsAbout: props?.knowsAbout || [
       "Laravel & PHP",
       "Vue.js & Inertia.js",
@@ -238,9 +237,6 @@ export function generateLocalBusinessSchema(props?: LocalBusinessJsonLdProps) {
       { "@type": "AdministrativeArea", name: "Indramayu" },
     ],
     email: "laxstudiodev@gmail.com",
-    sameAs: [
-      "https://github.com/F41541",
-    ],
   };
 }
 

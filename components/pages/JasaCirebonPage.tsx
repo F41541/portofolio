@@ -324,7 +324,7 @@ export default function JasaWebsiteCirebonPage() {
             </p>
           </div>
 
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl lg:max-w-none space-y-3">
             {FAQS.map((faq, idx) => (
               <details
                 key={idx}

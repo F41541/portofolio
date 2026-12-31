@@ -3,7 +3,6 @@ import { Link } from "@/components/ui/Link";
 import {
   ArrowLeft,
   User,
-  Github,
   ExternalLink,
   Layers,
   CheckCircle2,
@@ -79,17 +78,6 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
           </div>
 
           <div className="flex items-center gap-3">
-            {frontmatter.githubUrl && (
-              <Button
-                href={frontmatter.githubUrl}
-                variant="secondary"
-                size="md"
-                className="gap-2"
-              >
-                <Github className="w-4 h-4" />
-                <span>Repositori</span>
-              </Button>
-            )}
             {frontmatter.liveDemoUrl && (
               <Button
                 href={frontmatter.liveDemoUrl}

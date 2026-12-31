@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/Button";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Github,
 } from "lucide-react";
 
 export function BentoGrid() {
@@ -78,17 +77,6 @@ export function BentoGrid() {
                     <span>Studi kasus</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Button>
-                  {erpProject.githubUrl && (
-                    <a
-                      href={erpProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary transition-colors duration-150"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Repositori</span>
-                    </a>
-                  )}
                 </div>
               </div>
             </div>

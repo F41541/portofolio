@@ -9,7 +9,6 @@
 - **Lokasi**: Desa Sedonglor, Kecamatan Sedong, Kabupaten Cirebon, Jawa Barat 45189, Indonesia.
 - **Wilayah layanan**: Cirebon, Indramayu, Majalengka, Kuningan (Ciayumajakuning), dan seluruh Indonesia secara online.
 - **Kontak**: WhatsApp +62 878-9438-0774, email laxstudiodev@gmail.com.
-- **GitHub**: https://github.com/F41541
 
 ## Tujuan Situs
 
@@ -33,13 +32,11 @@ Biaya akhir menyesuaikan kompleksitas modul dan kebutuhan alur bisnis. Pemesanan
 - Platform ERP multi-tenant untuk UMKM dengan isolasi data per tenant lewat `stancl/tenancy`.
 - Modul: master data produk dan satuan (konversi UoM), pricing editor, resep BOM dengan HPP otomatis, order produksi, inventory movement, purchase order/QC, POS kasir dengan phantom BOM, katalog API publik.
 - Stack: Laravel 12, Livewire, Alpine.js, Vue 3, Inertia.js, Tailwind CSS, MySQL.
-- Repositori: https://github.com/F41541/erp-saas-umkm
 
 ### 2. Sistem Keuangan & Tabungan TK Pertiwi Panongan
 
 - Aplikasi keuangan lembaga pendidikan: kas masuk/keluar, void transaksi, kategori, tabungan siswa (setor/tarik/buku tabungan/biaya admin), tagihan SPP batch, laporan PDF dan Excel.
 - Stack: Laravel 13, Livewire, Vue 3, Inertia.js, Tailwind CSS, MySQL, DomPDF, Maatwebsite Excel.
-- Repositori: https://github.com/F41541/ibu-egar_keuangan
 
 ### 3. Aplikasi Operasional Bimbel AHE Unit Panongan
 
@@ -47,7 +44,6 @@ Biaya akhir menyesuaikan kompleksitas modul dan kebutuhan alur bisnis. Pemesanan
 - Peran: Pemilik, Pengabsen, Mentor.
 - Fitur: booking sesi belajar via tautan publik, persetujuan booking, jadwal rutin dan jadwal bebas, ruang kelas, buku harian, catatan akademik, evaluasi, kuitansi, honor mentor, setoran kas, rekap bulanan, audit log.
 - Stack: Next.js 16, React 19, Prisma ORM, PostgreSQL, Tailwind CSS v4, TypeScript.
-- Repositori: https://github.com/F41541/bimbel-ahe
 
 ### 4. Landing Page Kontraktor Pesegi.id
 
@@ -55,7 +51,6 @@ Biaya akhir menyesuaikan kompleksitas modul dan kebutuhan alur bisnis. Pemesanan
 - Fitur: hero proyek unggulan, kalkulator estimasi biaya (RAB) interaktif, portofolio proyek 2019–2024 dengan filter kategori, alur kerja 7 langkah, FAQ, SEO lokal, dan CTA WhatsApp.
 - Stack: Astro (static site generation), Tailwind CSS, TypeScript.
 - Demo: https://pesegi.id
-- Repositori: https://github.com/F41541/pesegi-landing-page
 
 ## Teknologi
 

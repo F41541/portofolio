@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "@/components/ui/Link";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import type { Project } from "@/lib/projects";
@@ -87,18 +87,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = fa
 
       <div className="mt-6 pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          {frontmatter.githubUrl && (
-            <a
-              href={frontmatter.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Lihat source code di GitHub"
-              className="text-xs text-text-secondary hover:text-text-primary transition-colors duration-150 flex items-center gap-1.5"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>Source code</span>
-            </a>
-          )}
           {frontmatter.liveDemoUrl && (
             <a
               href={frontmatter.liveDemoUrl}
