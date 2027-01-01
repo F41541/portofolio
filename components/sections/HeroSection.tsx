@@ -24,9 +24,6 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: headline and actions */}
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-xs font-mono text-text-muted">
-              Laxstudio Dev · Cirebon, Jawa Barat
-            </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-[-0.02em] text-text-primary leading-[1.06]">
               Website dan aplikasi web untuk{" "}
@@ -50,7 +47,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl">
-              Laxstudio Dev membangun website Astro yang cepat, aplikasi Laravel + Vue, dan produk Next.js untuk UMKM, lembaga, dan bisnis — dari brief sampai rilis.
+              Laxstudio Dev merancang website yang mudah ditemukan calon pelanggan dan aplikasi yang merapikan operasional bisnis Anda, dari brief pertama sampai siap dipakai.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

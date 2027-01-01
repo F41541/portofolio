@@ -78,10 +78,7 @@ export function HeroSpecCard() {
           </div>
           <div>
             <dt className="text-xs text-text-muted">Status</dt>
-            <dd className="text-text-primary mt-0.5 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
-              {project.status}
-            </dd>
+            <dd className="text-text-primary mt-0.5">{project.status}</dd>
           </div>
         </dl>
 

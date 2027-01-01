@@ -52,7 +52,7 @@ export const SERVICES: StoreServiceItem[] = [
   {
     id: "webapp-nextjs-saas",
     title: "Web App Interaktif, Portal Klien & SaaS MVP",
-    category: "Web Application — Next.js",
+    category: "Web Application (Next.js)",
     price: 2500000,
     description:
       "Aplikasi web interaktif, portal klien terproteksi, dan dashboard analitik bervelocity tinggi berbasis Next.js 16 (App Router), React 19, Prisma ORM, dan standar UI modern shadcn/ui.",
@@ -70,7 +70,7 @@ export const SERVICES: StoreServiceItem[] = [
   {
     id: "business-system-laravel",
     title: "Sistem Informasi Bisnis, POS Kasir & ERP",
-    category: "Business System — Laravel Vue",
+    category: "Business System (Laravel Vue)",
     price: 3500000,
     description:
       "Pengembangan sistem backend Laravel, Vue 3, dan Inertia.js untuk otomatisasi operasional bisnis, inventory gudang multi-cabang, kasir POS online, dan pelaporan keuangan berkala berbasis business logic.",

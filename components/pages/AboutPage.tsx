@@ -48,7 +48,6 @@ export default function AboutPage() {
       <section className="pt-16 pb-16 md:pt-20 md:pb-20 border-b border-border-subtle">
         <Container className="space-y-10">
           <div className="max-w-3xl space-y-5">
-            <p className="text-xs font-mono text-text-muted">Tentang</p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-text-primary leading-[1.15]">
               Studio web di Cirebon untuk bisnis yang ingin tumbuh
             </h1>
@@ -56,7 +55,7 @@ export default function AboutPage() {
               <strong className="font-medium text-text-primary">Laxstudio Dev</strong> adalah studio pengembangan website dan aplikasi web yang berbasis di Sedong, Kabupaten Cirebon, Jawa Barat.
             </p>
             <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
-              Kami membantu UMKM, lembaga pendidikan, dan bisnis membangun website yang mudah ditemukan calon pelanggan serta aplikasi yang merapikan pekerjaan harian — mulai dari website Astro, aplikasi Next.js, hingga sistem bisnis Laravel dan Vue.
+              Kami membantu UMKM, lembaga pendidikan, dan bisnis membangun website yang mudah ditemukan calon pelanggan serta aplikasi yang merapikan pekerjaan harian, mulai dari website Astro, aplikasi Next.js, hingga sistem bisnis Laravel dan Vue.
             </p>
           </div>
 

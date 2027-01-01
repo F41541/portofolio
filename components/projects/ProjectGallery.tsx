@@ -45,7 +45,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           <img
             key={src}
             src={src}
-            alt={`${title} — tampilan ${i + 1} dari ${count}`}
+            alt={`${title}: tampilan ${i + 1} dari ${count}`}
             loading={i === 0 ? "eager" : "lazy"}
             className={cn(
               "absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500",
