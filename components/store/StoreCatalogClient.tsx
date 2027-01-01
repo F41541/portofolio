@@ -64,9 +64,9 @@ export const StoreCatalogClient: React.FC<StoreCatalogClientProps> = ({
                 </div>
 
                 <div>
-                  <h3 className="text-base font-medium text-text-primary leading-snug">
+                  <h2 className="text-base font-medium text-text-primary leading-snug">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-text-secondary mt-2 leading-relaxed">
                     {service.description}
                   </p>

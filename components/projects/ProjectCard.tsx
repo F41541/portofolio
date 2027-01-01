@@ -8,9 +8,10 @@ import type { Project } from "@/lib/projects";
 export interface ProjectCardProps {
   project: Project;
   featured?: boolean;
+  eager?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = false }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = false, eager = false }) => {
   const { frontmatter, slug } = project;
 
   return (
@@ -28,7 +29,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = fa
             <img
               src={frontmatter.image}
               alt={`Tampilan ${frontmatter.title}`}
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={eager ? "high" : undefined}
+              decoding="async"
               className="w-full aspect-[16/10] object-cover object-top"
             />
           </Link>
@@ -46,7 +49,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = fa
         </div>
 
         <div>
-          <h3 className="text-xl font-medium tracking-tight text-text-primary">
+          <h2 className="text-xl font-medium tracking-tight text-text-primary">
             <Link
               href={`/projects/${slug}`}
               className="focus:outline-none inline-flex items-center gap-2"
@@ -54,7 +57,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured = fa
               <span>{frontmatter.title}</span>
               <ArrowUpRight className="w-4 h-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0" />
             </Link>
-          </h3>
+          </h2>
           {frontmatter.subtitle && (
             <p className="mt-2 text-sm text-text-secondary leading-relaxed">
               {frontmatter.subtitle}

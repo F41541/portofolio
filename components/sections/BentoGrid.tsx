@@ -41,7 +41,9 @@ export function BentoGrid() {
                 <img
                   src={erpProject.image}
                   alt={`Tampilan ${erpProject.title}`}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full aspect-[16/10] object-cover object-top"
                 />
               </Link>

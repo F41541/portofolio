@@ -23,7 +23,6 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         "flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald rounded-lg",
         className
       )}
-      aria-label="Laxstudio Dev - Beranda"
     >
       <div
         className={cn(

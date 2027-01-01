@@ -35,7 +35,9 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonical, SITE_URL).href;
+const normalizedCanonical =
+  canonical !== "/" && !canonical.endsWith("/") ? `${canonical}/` : canonical;
+const canonicalUrl = new URL(normalizedCanonical, SITE_URL).href;
 const resolvedOgTitle = ogTitle || title;
 const resolvedOgDescription = ogDescription || description;
 const pathname = Astro.url.pathname;

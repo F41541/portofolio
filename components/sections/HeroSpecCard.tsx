@@ -44,11 +44,15 @@ export function HeroSpecCard() {
               aria-selected={i === index}
               aria-label={`Tampilkan ${item.title}`}
               onClick={() => setIndex(i)}
-              className={cn(
-                "h-1.5 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald",
-                i === index ? "w-5 bg-accent-emerald" : "w-1.5 bg-border-subtle hover:bg-text-muted"
-              )}
-            />
+              className="flex items-center justify-center min-h-[28px] min-w-[24px] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-emerald"
+            >
+              <span
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-200",
+                  i === index ? "w-5 bg-accent-emerald" : "w-1.5 bg-border-subtle"
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>

@@ -110,16 +110,16 @@ export const ProjectsIndexClient: React.FC<ProjectsIndexClientProps> = ({
 
         {filteredProjects.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard key={project.slug} project={project} eager={idx === 0} />
             ))}
           </div>
         ) : (
           <div className="py-16 text-center rounded-2xl border border-border-subtle bg-surface-card">
             <Search className="w-6 h-6 text-text-muted mx-auto mb-3" />
-            <h3 className="text-base font-medium text-text-primary">
+            <h2 className="text-base font-medium text-text-primary">
               Tidak ada proyek yang cocok
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-text-secondary">
               Coba kata kunci lain atau ubah filter kategori.
             </p>

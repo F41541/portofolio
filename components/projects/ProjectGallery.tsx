@@ -75,7 +75,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-black/45">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-black/45">
             {images.map((src, i) => (
               <button
                 key={src}
@@ -83,11 +83,15 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
                 onClick={() => setIndex(i)}
                 aria-label={`Tampilkan tangkapan layar ${i + 1}`}
                 aria-current={i === index}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-200",
-                  i === index ? "w-5 bg-white" : "w-1.5 bg-white/60 hover:bg-white/85"
-                )}
-              />
+                className="flex items-center justify-center min-h-[28px] min-w-[24px] rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-200",
+                    i === index ? "w-5 bg-white" : "w-1.5 bg-white/60"
+                  )}
+                />
+              </button>
             ))}
           </div>
         </>
