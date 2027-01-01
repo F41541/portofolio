@@ -21,7 +21,7 @@ export function HeroSection() {
   return (
     <section className="border-b border-border-subtle">
       <Container className="pt-16 pb-16 md:pt-24 md:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* Left: headline and actions */}
           <div className="lg:col-span-6 space-y-6">
 
