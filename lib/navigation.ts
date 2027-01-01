@@ -52,4 +52,10 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     handle: "+62 878-9438-0774",
     external: true,
   },
+  {
+    name: "Google Maps",
+    href: "https://share.google/w1sm7AlDCT0lglIev",
+    handle: "Laxstudio Dev",
+    external: true,
+  },
 ];

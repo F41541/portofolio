@@ -22,3 +22,4 @@ Laxstudio Dev membantu bisnis mendapatkan lebih banyak calon pelanggan lewat web
 - [Tentang Laxstudio Dev](https://laxstudio.my.id/about): profil studio, layanan, cara kerja, dan teknologi yang dipakai.
 - Basis: Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat 45189.
 - Kontak: WhatsApp +62 878-9438-0774, email laxstudiodev@gmail.com.
+- Google Maps: https://share.google/w1sm7AlDCT0lglIev

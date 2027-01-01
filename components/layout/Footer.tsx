@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "@/components/ui/Link";
-import { Mail, MessageSquare, MapPin } from "lucide-react";
+import { Mail, MessageSquare, MapPin, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LiveClock } from "./LiveClock";
@@ -85,9 +85,20 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-text-muted mt-0.5 shrink-0" />
-                <span className="text-text-secondary leading-relaxed">
-                  Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat 45189
-                </span>
+                <div className="space-y-1">
+                  <span className="text-text-secondary leading-relaxed block">
+                    Desa Sedonglor, Kec. Sedong, Kab. Cirebon, Jawa Barat 45189
+                  </span>
+                  <a
+                    href="https://share.google/w1sm7AlDCT0lglIev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary transition-colors duration-150"
+                  >
+                    <span>Lihat di Google Maps</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
